@@ -276,7 +276,7 @@ function KnowledgeArticle() {
           <div className="mt-6 rounded-2xl bg-[#12304A] text-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-xs text-[#99F6E4] font-semibold">
-                {isBn ? 'সম্পর্কিত ভিটাগার্ড টুল (শিক্ষামূলক ও স্ক্রিনিং সহায়তা)' : 'Related VitaGuard Workspace (Educational & Screening Support)'}
+                {isBn ? 'সম্পর্কিত কেয়ারনেক্সা এআই টুল (শিক্ষামূলক ও স্ক্রিনিং সহায়তা)' : 'Related CareNexa AI Workspace (Educational & Screening Support)'}
               </p>
               <p className="text-sm font-bold text-white mt-0.5">
                 {isBn ? article.related_pathway.label_bn : article.related_pathway.label_en}

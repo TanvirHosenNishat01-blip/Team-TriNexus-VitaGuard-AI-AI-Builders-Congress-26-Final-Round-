@@ -55,7 +55,7 @@ function FairnessDashboard() {
           >
             <p>
               {isBn
-                ? 'অনেক প্রজেক্ট সিন্থেটিক ডেটা বানিয়ে "আমাদের মডেল শতভাগ নিরপেক্ষ" দাবি করে—যা চিকিৎসাক্ষেত্রে বিপজ্জনক। VitaGuard অনুমোদিত জনমিতিক গ্রাউন্ড-ট্রুথ ছাড়া কোনো বানোয়াট সাবগ্রুপ গ্যাপ হিসাব করে না।'
+                ? 'অনেক প্রজেক্ট সিন্থেটিক ডেটা বানিয়ে "আমাদের মডেল শতভাগ নিরপেক্ষ" দাবি করে—যা চিকিৎসাক্ষেত্রে বিপজ্জনক। CareNexa AI অনুমোদিত জনমিতিক গ্রাউন্ড-ট্রুথ ছাড়া কোনো বানোয়াট সাবগ্রুপ গ্যাপ হিসাব করে না।'
                 : 'This module intentionally refuses synthetic fairness simulations and makes zero unverified real-world demographic parity claims without approved subgroup ground-truth clinical tables.'}
             </p>
           </AlertBanner>

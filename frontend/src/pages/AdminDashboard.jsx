@@ -32,7 +32,6 @@ function AdminDashboard() {
   const [privacyRows, setPrivacyRows] = useState([]);
   const [security, setSecurity] = useState(null);
   const [auditRows, setAuditRows] = useState([]);
-  const [aiGovernance, setAiGovernance] = useState(null);
   const [docPreview, setDocPreview] = useState(null);
   const [avatarBusy, setAvatarBusy] = useState(false);
 
@@ -82,17 +81,8 @@ function AdminDashboard() {
       if (tab === 'privacy' || tab === 'security' || tab === 'audits') {
         loadGovernance();
       }
-      if (tab === 'governance') {
-        loadAiGovernance();
-      }
     }
   }, [location.search]);
-
-  function loadAiGovernance() {
-    API.get('/api/admin/ai-governance')
-      .then((response) => setAiGovernance(response.data))
-      .catch(() => setActionNotice(isBn ? 'এআই তদারকির তথ্য আনা যায়নি।' : 'AI governance did not load.'));
-  }
 
   const fetchDashboard = async () => {
     setLoading(true);
@@ -135,7 +125,6 @@ function AdminDashboard() {
     setActionNotice('');
     navigate(`/admin/dashboard?tab=${tabId}`, { replace: true });
     if (tabId === 'notices') loadNotices();
-    if (tabId === 'governance') loadAiGovernance();
     if (tabId === 'privacy' || tabId === 'security' || tabId === 'audits') loadGovernance();
   };
 
@@ -389,15 +378,19 @@ function AdminDashboard() {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs uppercase tracking-wider font-bold text-clinical-navy bg-clinical-navy-50 px-2.5 py-0.5 rounded-full">
-                  System Administrator
+                  {isBn ? 'সিস্টেম অ্যাডমিনিস্ট্রেটর' : 'System Administrator'}
                 </span>
-                <span className="text-xs text-slate-400">VitaGuard AI Governance</span>
+                <span className="text-xs text-slate-400">
+                  {isBn ? 'CareNexa AI গভর্নেন্স' : 'CareNexa AI Governance'}
+                </span>
               </div>
               <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 break-words">
-                Welcome, {dashboardData.admin_name}!
+                {isBn ? `স্বাগতম, ${dashboardData.admin_name}!` : `Welcome, ${dashboardData.admin_name}!`}
               </h1>
               <p className="text-sm text-slate-500 mt-0.5">
-                Oversee patient account safety, doctor credential reviews, public notice moderation, and privacy-preserving coordination metrics.
+                {isBn
+                  ? 'রোগী অ্যাকাউন্ট নিরাপত্তা, ডাক্তার BMDC পর্যালোচনা, স্বাস্থ্য নোটিশ মডারেশন এবং গোপনীয়তা-সুরক্ষিত সমন্বয় পরিচালনা করুন।'
+                  : 'Oversee patient account safety, doctor credential reviews, public notice moderation, and privacy-preserving coordination metrics.'}
               </p>
             </div>
           </div>
@@ -406,7 +399,13 @@ function AdminDashboard() {
             disabled={loading}
             className="px-4 py-2 bg-slate-100 text-slate-700 rounded-lg text-xs font-semibold hover:bg-slate-200 transition shrink-0 cursor-pointer"
           >
-            {loading ? 'Refreshing...' : 'Refresh Data'}
+            {loading
+              ? isBn
+                ? 'রিফ্রেশ হচ্ছে...'
+                : 'Refreshing...'
+              : isBn
+              ? 'তথ্য রিফ্রেশ করুন'
+              : 'Refresh Data'}
           </button>
         </div>
         )}

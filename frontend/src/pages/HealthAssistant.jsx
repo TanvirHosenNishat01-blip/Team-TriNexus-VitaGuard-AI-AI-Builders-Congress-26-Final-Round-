@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertOctagon,
@@ -6,6 +6,7 @@ import {
   Building2,
   ExternalLink,
   MessageCircleQuestion,
+  RotateCcw,
   Send,
   ShieldAlert,
   ShieldCheck,
@@ -26,12 +27,19 @@ function HealthAssistant() {
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const messagesEndRef = useRef(null);
 
   useEffect(() => {
     API.get('/api/assistant/suggestions')
       .then((res) => setSuggestions(res.data?.suggestions || []))
       .catch(() => setSuggestions([]));
   }, []);
+
+  useEffect(() => {
+    if (messages.length > 0) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [messages, loading]);
 
   const askQuestion = async (textToAsk) => {
     const cleaned = (textToAsk ?? query).trim();
@@ -136,6 +144,24 @@ function HealthAssistant() {
 
       {/* Conversation Thread */}
       <div className="bg-white rounded-3xl border border-[#DCE7E5] shadow-clinical-xs overflow-hidden flex flex-col">
+        {messages.length > 0 && (
+          <div className="px-4 sm:px-6 py-2.5 bg-white border-b border-[#E2ECEA] flex items-center justify-between gap-2 text-xs">
+            <span className="font-bold text-[#486581]">
+              {isBn ? 'কথোপকথন (যাচাইকৃত উৎসভিত্তিক)' : 'Grounded Conversation'}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setMessages([]);
+                setError('');
+              }}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[#486581] hover:text-[#0F766E] hover:bg-[#F0FDFA] font-semibold transition cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{isBn ? 'নতুন করে শুরু করুন' : 'Clear chat'}</span>
+            </button>
+          </div>
+        )}
         <div className="p-4 sm:p-6 space-y-4 min-h-[260px] max-h-[540px] overflow-y-auto bg-[#F8FBFA]">
           {messages.length === 0 ? (
             <div className="py-10 text-center space-y-2 max-w-md mx-auto">
@@ -258,6 +284,7 @@ function HealthAssistant() {
               {isBn ? 'অভ্যন্তরীণ নিবন্ধ থেকে যাচাইকৃত উত্তর খোঁজা হচ্ছে...' : 'Searching verified internal articles...'}
             </div>
           )}
+          <div ref={messagesEndRef} />
         </div>
 
         {error && (

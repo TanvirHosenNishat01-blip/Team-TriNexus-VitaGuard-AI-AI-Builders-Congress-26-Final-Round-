@@ -872,7 +872,7 @@ function Register() {
       </div>
 
       <footer className="w-full bg-white border-t border-slate-200/80 py-4 text-center text-[11px] text-slate-400 font-medium">
-        &copy; 2026 TriNexus · VitaGuard AI. A little awareness. A better tomorrow.
+        &copy; 2026–2027 TriNexus · CareNexa AI (VitaGuard AI research baseline).
       </footer>
     </div>
   );

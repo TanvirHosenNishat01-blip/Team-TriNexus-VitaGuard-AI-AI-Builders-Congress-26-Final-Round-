@@ -72,7 +72,7 @@ function KnowledgeGraph() {
         title={isBn ? 'ইন্টারেকটিভ প্রজেক্ট কনসেপ্ট ও গভর্নেন্স গ্রাফ' : 'Interactive Concept & Governance Graph'}
         subtitle={
           isBn
-            ? 'ভিটাগার্ডের চারটি পাথওয়ে, সেফটি গেট, সম্মতি এবং মানব চিকিৎসকের তত্ত্বাবধানের মধ্যকার সম্পর্ক (কোনো জৈবিক কারণ দাবি করা হয়নি)।'
+            ? 'কেয়ারনেক্সা এআই-এর চারটি পাথওয়ে, সেফটি গেট, সম্মতি এবং মানব চিকিৎসকের তত্ত্বাবধানের মধ্যকার সম্পর্ক (কোনো জৈবিক কারণ দাবি করা হয়নি)।'
             : 'Documented relationships across pathways, safety gates, consent, and human clinician oversight. No causal medical claims.'
         }
         icon={Network}

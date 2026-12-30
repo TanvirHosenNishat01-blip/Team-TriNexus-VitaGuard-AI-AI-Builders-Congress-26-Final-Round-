@@ -209,8 +209,8 @@ function HospitalDetail() {
 
         <AlertBanner tone="info" title={isBn ? 'জনস্বার্থে প্রকাশিত যোগাযোগ তথ্য (লাইভ হাসপাতাল বুকিং নয়)' : 'Public Contact Reference (Not a Live Hospital Integration)'}>
           {isBn
-            ? 'এই প্রোফাইলটি হাসপাতালের প্রকাশিত ঠিকানা ও হটলাইন দ্রুত খুঁজে পাওয়ার জন্য। ভিটাগার্ডের সাথে কোনো হাসপাতালের সরাসরি অ্যাপয়েন্টমেন্ট সার্ভার সংযুক্ত নয়—সিরিয়াল বা জরুরি শয্যার জন্য সরাসরি হটলাইনে যোগাযোগ করুন।'
-            : 'This profile lists public branch contact details for navigation. VitaGuard is not connected to hospital booking servers—please call the hotline directly for appointments or emergency bed availability.'}
+            ? 'এই প্রোফাইলটি হাসপাতালের প্রকাশিত ঠিকানা ও হটলাইন দ্রুত খুঁজে পাওয়ার জন্য। কেয়ারনেক্সা এআই-এর সাথে কোনো হাসপাতালের সরাসরি অ্যাপয়েন্টমেন্ট সার্ভার সংযুক্ত নয়—সিরিয়াল বা জরুরি শয্যার জন্য সরাসরি হটলাইনে যোগাযোগ করুন।'
+            : 'This profile lists public branch contact details for navigation. CareNexa AI is not connected to hospital booking servers—please call the hotline directly for appointments or emergency bed availability.'}
         </AlertBanner>
 
         {/* Detailed Info Grid */}

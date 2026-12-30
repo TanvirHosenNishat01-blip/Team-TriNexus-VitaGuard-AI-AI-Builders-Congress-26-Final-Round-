@@ -35,7 +35,7 @@ function Login() {
 
   const t = {
     en: {
-      appName: 'VitaGuard AI',
+      appName: 'CareNexa AI',
       subTitle: 'TriNexus',
       assessment: 'Assessment',
       awareness: 'Awareness Hub',
@@ -46,7 +46,7 @@ function Login() {
       patientHeaderTitle: 'A little care today. A better tomorrow.',
       patientHeaderDesc: 'Your assessments, useful knowledge, and a personal dashboard — all together in a secure health space.',
       patientCardTitle: 'Good to see you again.',
-      patientCardDesc: 'Log in to your personal VitaGuard space.',
+      patientCardDesc: 'Log in to your personal CareNexa AI space.',
       doctorHeaderTitle: 'Empowering Clinical Decisions.',
       doctorHeaderDesc: 'Access patient risk assessments, explainable AI insights, and your clinical dashboard securely.',
       doctorCardTitle: 'Welcome, Doctor.',
@@ -60,13 +60,13 @@ function Login() {
       switchToUser: 'Patient / Doctor sign in',
       switchToAdmin: 'Administrator log in',
       createAccount: 'Create an account',
-      footerCopy: '© 2026 TriNexus · VitaGuard AI. A little awareness. A better tomorrow.',
+      footerCopy: '© 2026–2027 TriNexus · CareNexa AI (VitaGuard AI research baseline).',
       understandLink: 'Understand saved assessments',
       rolePatient: 'Patient',
       roleDoctor: 'Doctor'
     },
     bn: {
-      appName: 'ভিটাগার্ড এআই',
+      appName: 'কেয়ারনেক্সা এআই',
       subTitle: 'ট্রাইনেক্সাস',
       assessment: 'স্বাস্থ্য মূল্যায়ন',
       awareness: 'সচেতনতা কেন্দ্র',
@@ -77,7 +77,7 @@ function Login() {
       patientHeaderTitle: 'আজকের যত্ন। আগামীর সুরক্ষা।',
       patientHeaderDesc: 'আপনার স্বাস্থ্য মূল্যায়ন, সচেতনতা নির্দেশিকা এবং পার্সোনাল ড্যাশবোর্ড — এক সাথে।',
       patientCardTitle: 'স্বাগতম।',
-      patientCardDesc: 'আপনার ব্যক্তিগত ভিটাগার্ড স্পেসে লগ ইন করুন।',
+      patientCardDesc: 'আপনার ব্যক্তিগত কেয়ারনেক্সা এআই স্পেসে লগ ইন করুন।',
       doctorHeaderTitle: 'সঠিক চিকিৎসায় এআই এর সহায়তা।',
       doctorHeaderDesc: 'রোগীর স্বাস্থ্য ঝুঁকি মূল্যায়ন, এআই রিপোর্ট এবং আপনার ক্লিনিক্যাল ড্যাশবোর্ডে নিরাপদে প্রবেশ করুন।',
       doctorCardTitle: 'স্বাগতম, ডাক্তার।',
@@ -91,7 +91,7 @@ function Login() {
       switchToUser: 'পেশেন্ট / ডক্টর সাইন ইন',
       switchToAdmin: 'অ্যাডমিনিস্ট্রেটর লগ ইন',
       createAccount: 'নতুন অ্যাকাউন্ট তৈরি করুন',
-      footerCopy: '© ২০২৬ ট্রাইনেক্সাস · ভিটাগার্ড এআই। সচেতন থাকুন, সুস্থ থাকুন।',
+      footerCopy: '© ২০২৬–২০২৭ ট্রাইনেক্সাস · কেয়ারনেক্সা এআই। সচেতন থাকুন, সুস্থ থাকুন।',
       understandLink: 'মূল্যায়ন সম্পর্কিত তথ্য জানুন',
       rolePatient: 'পেশেন্ট',
       roleDoctor: 'ডাক্তার'
@@ -163,7 +163,7 @@ function Login() {
             <div className="p-8 sm:p-12 flex flex-col justify-center">
               <div className="flex items-center space-x-1.5 text-blue-600 text-[11px] font-bold tracking-widest uppercase mb-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-                <span>VITAGUARD AI</span>
+                <span>CARENEXA AI</span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
@@ -255,7 +255,14 @@ function Login() {
             {/* Left Hero */}
             <div className="space-y-6">
               <div className={`inline-block px-3 py-1 text-[11px] font-bold rounded-full uppercase tracking-wider ${role === 'doctor' ? 'bg-indigo-50 text-indigo-600' : 'bg-blue-50 text-blue-600'}`}>
-                VitaGuard AI · {role === 'doctor' ? 'Clinical Portal' : 'Patient Portal'}
+                {t.appName} ·{' '}
+                {role === 'doctor'
+                  ? lang === 'bn'
+                    ? 'ক্লিনিক্যাল পোর্টাল'
+                    : 'Clinical Portal'
+                  : lang === 'bn'
+                  ? 'পেশেন্ট পোর্টাল'
+                  : 'Patient Portal'}
               </div>
               <h2 className="text-4xl sm:text-5xl font-extrabold text-gray-900 leading-tight">
                 {role === 'doctor' ? t.doctorHeaderTitle : t.patientHeaderTitle}

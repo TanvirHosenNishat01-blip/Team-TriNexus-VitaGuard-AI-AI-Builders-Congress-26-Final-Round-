@@ -164,6 +164,7 @@ class CareNexaUpgradeTests(unittest.TestCase):
 
         # Existing JWT must immediately be rejected with 403
         self.assertEqual(client.get("/api/patient/dashboard", headers=hdr).status_code, 403)
+        self.assertEqual(client.post("/api/bangladesh/diabetes", json=DIABD_ELEVATED, headers=hdr).status_code, 403)
         # Password login must also be rejected with 403
         login_res = client.post("/api/auth/login", json={"username": "cnx-disabled", "password": "CareNexaPass#2027"})
         self.assertEqual(login_res.status_code, 403)
@@ -198,6 +199,14 @@ class CareNexaUpgradeTests(unittest.TestCase):
         )
         self.assertEqual(toggled.status_code, 200)
         self.assertEqual(toggled.json()["plan"]["progress"]["completed"], 1)
+
+        # WHO 30_or_more chart band must trigger a high-priority clinician preparation item
+        who_high = client.post(
+            "/api/action-plans/preview",
+            json={"pathway": "who_chart", "age": 72, "bmi": 36.0, "systolic_bp": 185, "smoker": 1, "risk_band": "30_or_more", "lang": "en"},
+        )
+        self.assertEqual(who_high.status_code, 200, who_high.text)
+        self.assertEqual(who_high.json()["items"][0]["priority"], "high")
 
         # Synthetic Pima & Cleveland pathways MUST be refused with HTTP 410
         pima_ref = client.post("/api/action-plans/preview", json={"pathway": "pima"})

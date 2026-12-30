@@ -1404,7 +1404,7 @@ function HealthDevices() {
           title={
             isBn
               ? 'বাংলাদেশে সরকারি ও প্রাতিষ্ঠানিক সহায়তা এবং পরবর্তী ধাপ'
-              : 'Bangladesh Health Support & Next Steps in VitaGuard'
+              : 'Bangladesh Health Support & Next Steps in CareNexa AI'
           }
           icon={Stethoscope}
         >

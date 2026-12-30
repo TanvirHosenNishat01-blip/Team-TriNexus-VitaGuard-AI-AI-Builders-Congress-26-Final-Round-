@@ -131,7 +131,7 @@ def build_deterministic_plan_spec(
             })
     elif norm_pathway == "who_chart":
         band_norm = (risk_band or "").lower()
-        elevated_who = band_norm in {"10_to_20", "20_to_30", "over_30"}
+        elevated_who = band_norm in {"10_to_20", "20_to_30", "30_or_more", "over_30"}
         risk_summary_en = (
             f"WHO South Asia 10-Year Non-Lab Chart Band ({risk_band or 'recorded'}): "
             "Published population chart lookup for ages 40–74 without prior heart attack or stroke. Not a clinical diagnosis."

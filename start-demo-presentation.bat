@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 
 echo ============================================================================
-echo   TriNexus - VitaGuard AI ^| SYNTHETIC PRESENTATION / DEMO ENVIRONMENT
+echo   TriNexus - CareNexa AI (VitaGuard AI Baseline) ^| SYNTHETIC DEMO MODE
 echo   Mode            : ISOLATED OFFLINE STAGE PRESENTATION [SYNTHETIC DATA ONLY]
 echo   Database Target : backend/presentation/vitaguard_presentation.db
 echo   API Endpoint    : http://127.0.0.1:8015

@@ -60,31 +60,31 @@ function AiGovernanceDashboard({ adminMode = false }) {
 
   const inner = (
     <div className={`space-y-6 ${isBn ? 'font-bengali' : ''}`}>
-      {/* Hero Banner */}
-      <div className="rounded-2xl bg-gradient-to-br from-[#0F2942] via-[#133A5C] to-[#0D6E68] text-white p-6 sm:p-8 shadow-sm">
+      {/* Calm, High-Contrast CareNexa Hero Banner */}
+      <div className="rounded-3xl bg-gradient-to-br from-[#F0FDFA] via-[#FFFFFF] to-[#EFF6FF] border border-[#CDE7E2] text-[#102A43] p-6 sm:p-8 shadow-clinical-xs">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-2 max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold">
-              <ShieldCheck className="w-4 h-4 text-[#5EEAD4]" aria-hidden="true" />
+          <div className="space-y-2.5 max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6F6F4] border border-[#B2E5DD] text-[#0F766E] text-xs font-bold">
+              <ShieldCheck className="w-4 h-4 text-[#0D9488]" aria-hidden="true" />
               <span>
                 {isBn
                   ? 'CareNexa AI গভর্নেন্স, প্রোভেন্যান্স ও আর্টিফ্যাক্ট ইন্টেগ্রিটি'
                   : 'CareNexa AI Governance, Provenance & Artifact Integrity'}
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold leading-tight text-[#102A43]">
               {isBn
                 ? 'স্বচ্ছ মডেল রেজিস্ট্রি, যাচাইকৃত মেট্রিক্স ও লাইভ SHA-256 অডিট'
                 : 'Transparent Model Registry, Verified Metrics & Live SHA-256 Audit'}
             </h1>
-            <p className="text-sm text-white/90 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#334E68] leading-relaxed">
               {isBn
                 ? 'প্রতিটি মডেল, ডেটাসেট উৎস, ভুল পজিটিভ/মিসড কেস, HTTP 410 সীমাবদ্ধতা এবং ডিস্কে থাকা মডেল ফাইলের লাইভ SHA-256 হ্যাশ এখানে সরাসরি যাচাই করে দেখানো হয়।'
                 : 'Inspect every registered model, dataset provenance, locked-test false positives/negatives, HTTP 410 safety quarantines, and live on-disk SHA-256 artifact checksums.'}
             </p>
           </div>
-          <div className="flex flex-col items-end gap-2">
-            <span className="px-3 py-1.5 rounded-xl bg-[#FEF3C7] text-[#92400E] text-[11px] font-extrabold tracking-wide">
+          <div className="flex flex-col items-start sm:items-end gap-2">
+            <span className="px-3 py-1.5 rounded-xl bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] text-[11px] font-extrabold tracking-wide">
               {data?.governance || 'NOT SUBMITTED — NOT APPROVED — NO RECRUITMENT AUTHORIZED'}
             </span>
             <MedicalButton
@@ -93,7 +93,6 @@ function AiGovernanceDashboard({ adminMode = false }) {
               onClick={loadGovernance}
               loading={loading}
               leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
-              className="!bg-white/10 !text-white !border-white/30 hover:!bg-white/20"
             >
               {isBn ? 'পুনরায় SHA-256 যাচাই করুন' : 'Re-verify SHA-256'}
             </MedicalButton>
@@ -159,25 +158,33 @@ function AiGovernanceDashboard({ adminMode = false }) {
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 text-center">
                   <div className="p-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-                    <div className="text-[10px] font-bold text-[#64748B]">Precision</div>
+                    <div className="text-[10px] font-bold text-[#64748B]">
+                      {isBn ? 'প্রিসিশন' : 'Precision'}
+                    </div>
                     <div className="text-sm font-extrabold text-[#B91C1C] tabular-nums">
                       {((diabd.precision ?? 0.1159) * 100).toFixed(2)}%
                     </div>
                   </div>
                   <div className="p-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-                    <div className="text-[10px] font-bold text-[#64748B]">Recall</div>
+                    <div className="text-[10px] font-bold text-[#64748B]">
+                      {isBn ? 'রিকল' : 'Recall'}
+                    </div>
                     <div className="text-sm font-extrabold text-[#0F766E] tabular-nums">
                       {((diabd.recall ?? 0.5846) * 100).toFixed(2)}%
                     </div>
                   </div>
                   <div className="p-2 rounded-xl bg-[#FEF2F2] border border-[#FECACA]">
-                    <div className="text-[10px] font-bold text-[#B91C1C]">False Positives</div>
+                    <div className="text-[10px] font-bold text-[#B91C1C]">
+                      {isBn ? 'ভুল অ্যালার্ম (FP)' : 'False Positives'}
+                    </div>
                     <div className="text-sm font-extrabold text-[#B91C1C] tabular-nums">
                       {diabd.false_positives ?? 290}
                     </div>
                   </div>
                   <div className="p-2 rounded-xl bg-[#FFFBEB] border border-[#FDE68A]">
-                    <div className="text-[10px] font-bold text-[#B45309]">Missed (FN)</div>
+                    <div className="text-[10px] font-bold text-[#B45309]">
+                      {isBn ? 'মিসড কেস (FN)' : 'Missed (FN)'}
+                    </div>
                     <div className="text-sm font-extrabold text-[#B45309] tabular-nums">
                       {diabd.false_negatives ?? 27} / {(diabd.true_positives ?? 38) + (diabd.false_negatives ?? 27)}
                     </div>
@@ -383,11 +390,11 @@ function AiGovernanceDashboard({ adminMode = false }) {
                   <table className="w-full text-left border-collapse text-xs">
                     <thead className="bg-[#F6FAF9] border-b border-[#DCE7E5] text-[#475569] uppercase text-[10px] font-extrabold">
                       <tr>
-                        <th className="py-3 px-4">ID / Pathway</th>
+                        <th className="py-3 px-4">{isBn ? 'আইডি / পাথওয়ে' : 'ID / Pathway'}</th>
                         <th className="py-3 px-3">{isBn ? 'সংস্করণ' : 'Version'}</th>
                         <th className="py-3 px-3">{isBn ? 'স্থিতি' : 'Status'}</th>
                         <th className="py-3 px-3">{isBn ? 'অনুমোদিত ব্যবহার' : 'Permitted Use'}</th>
-                        <th className="py-3 px-4 text-right">Integrity</th>
+                        <th className="py-3 px-4 text-right">{isBn ? 'যাচাই' : 'Integrity'}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#E2E8F0]">

@@ -480,14 +480,14 @@ function ModelEvaluation() {
       title: isBn ? '২. ডেটা লিকেজ কোয়ারেন্টিন (৮৭.৬৬% বাতিল)' : '2. Anti-Leakage Quarantine (87.66% Rejected)',
       body: isBn
         ? 'পুরোনো পিমা ফাইলে আউটকাম লেবেল দেখে ইনসুলিন পূরণ করায় ৮৭.৬৬% অ্যাকুরেসি এসেছিল—নৈতিক কারণে তা বাতিল ও প্রদর্শন নিষিদ্ধ করা হয়েছে।'
-        : 'An older Pima pipeline reached 87.66% via target-conditional insulin imputation; VitaGuard explicitly quarantines and refuses that leaked figure.',
+        : 'An older Pima pipeline reached 87.66% via target-conditional insulin imputation; CareNexa AI explicitly quarantines and refuses that leaked figure.',
     },
     {
       icon: FileWarning,
       title: isBn ? '৩. অমিল ইউনিটে ভুয়া স্কোরিং প্রত্যাখ্যান' : '3. Refusal of Unmatched External Scoring',
       body: isBn
         ? 'পাবনা ডায়াবেটিস হাসপাতালের ৪৬৫ নারীর টেবিলে গ্লুকোজ ও স্কিন-থিকনেসের একক ভিন্ন হওয়ায় ভুয়া বাংলাদেশ অ্যাকুরেসি বানানো হয়নি।'
-        : 'Because Pabna Hospital’s 465-row table uses incompatible measurement units, VitaGuard refused to fabricate a Bangladesh validation score.',
+        : 'Because Pabna Hospital’s 465-row table uses incompatible measurement units, CareNexa AI refused to fabricate a Bangladesh validation score.',
     },
     {
       icon: AlertTriangle,
@@ -585,7 +585,7 @@ function ModelEvaluation() {
         title={
           isBn
             ? 'নৈতিক স্বাস্থ্য এআই-এর ৬টি মূল মূল্যায়ন নীতি'
-            : 'Six Ethical Health AI Principles Enforced in VitaGuard'
+            : 'Six Ethical Health AI Principles Enforced in CareNexa AI'
         }
         subtitle={
           isBn

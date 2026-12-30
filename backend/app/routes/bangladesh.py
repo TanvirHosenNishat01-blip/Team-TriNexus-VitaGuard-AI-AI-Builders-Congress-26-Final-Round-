@@ -58,7 +58,10 @@ def diabetes_limits():
 def _signed_in_user(token, db):
     if not token:
         return None
-    return get_current_user(token=token, db=db)
+    user = get_current_user(token=token, db=db)
+    if getattr(user, "is_active", 1) == 0:
+        raise HTTPException(status_code=403, detail="This account has been disabled.")
+    return user
 
 
 def _diabd_risk_label(risk_key: str) -> str:
@@ -76,6 +79,7 @@ def _who_risk_label(band: str) -> str:
         "5_to_10": "5% to <10% (10-yr WHO Chart)",
         "10_to_20": "10% to <20% (10-yr WHO Chart)",
         "20_to_30": "20% to <30% (10-yr WHO Chart)",
+        "30_or_more": ">=30% (10-yr WHO Chart)",
         "over_30": ">=30% (10-yr WHO Chart)",
     }
     return labels.get(band or "", band or "WHO 10-yr Chart Band")

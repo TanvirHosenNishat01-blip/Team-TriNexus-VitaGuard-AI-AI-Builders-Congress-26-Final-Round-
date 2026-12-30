@@ -884,8 +884,8 @@ function BloodNetwork() {
             >
               <p className="text-xs sm:text-sm text-[#334155] leading-relaxed mb-3">
                 {isBn
-                  ? 'ভিটাগার্ড কোনো ব্লাড ব্যাংক নয়। প্রকৃত রোগীর জন্য রক্তের প্রয়োজন হলে নিচের স্বীকৃত মাধ্যমগুলোতে সরাসরি যোগাযোগ করুন:'
-                  : 'VitaGuard does not broker real blood donations. For actual clinical transfusion needs, contact licensed institutions directly:'}
+                  ? 'কেয়ারনেক্সা এআই কোনো ব্লাড ব্যাংক নয়। প্রকৃত রোগীর জন্য রক্তের প্রয়োজন হলে নিচের স্বীকৃত মাধ্যমগুলোতে সরাসরি যোগাযোগ করুন:'
+                  : 'CareNexa AI does not broker real blood donations. For actual clinical transfusion needs, contact licensed institutions directly:'}
               </p>
               <ul className="space-y-2 text-xs text-[#475569]">
                 <li>• <strong>{isBn ? 'ভর্তি থাকা হাসপাতালের ট্রান্সফিউশন মেডিসিন / ব্লাড ব্যাংক বিভাগ' : 'Admitting Hospital Transfusion Medicine Department'}</strong></li>

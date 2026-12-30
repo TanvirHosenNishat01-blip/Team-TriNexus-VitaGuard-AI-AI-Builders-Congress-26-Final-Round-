@@ -279,7 +279,7 @@ function KnowledgeHub() {
 
         <AlertBanner tone="warning" title={isBn ? 'শিক্ষামূলক স্বাস্থ্য সহকারী (রোগ নির্ণয় বা প্রেসক্রিপশন নয়)' : 'Educational Health Assistant (Not Diagnosis or Prescription)'}>
           {isBn
-            ? 'এই হাবের প্রতিটি নিবন্ধ জনস্বাস্থ্য সচেতনতা, ল্যাব পরীক্ষার প্রস্তুতি এবং ভিটাগার্ডের স্ক্রিনিং সীমা বোঝার জন্য লেখা। কোনো স্কোর বা নিবন্ধ দেখে ওষুধ শুরু, বন্ধ বা পরিবর্তন করবেন না।'
+            ? 'এই হাবের প্রতিটি নিবন্ধ জনস্বাস্থ্য সচেতনতা, ল্যাব পরীক্ষার প্রস্তুতি এবং কেয়ারনেক্সা এআই-এর স্ক্রিনিং সীমা বোঝার জন্য লেখা। কোনো স্কোর বা নিবন্ধ দেখে ওষুধ শুরু, বন্ধ বা পরিবর্তন করবেন না।'
             : 'Every article in this hub supports health literacy, clinic visit preparation, and transparent understanding of screening boundaries. Never start, stop, or adjust medication based on web articles.'}
         </AlertBanner>
 
