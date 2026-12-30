@@ -12,7 +12,7 @@ CareNexa AI upgrades the existing TriNexus | VitaGuard AI repository (selected f
 > This repository is an academic and competition research prototype. It does **not** claim Bangladesh Medical Research Council (BMRC) approval, Directorate General of Health Services (DGHS) approval, independent clinical validation, diagnostic certification, hospital partnerships, real-world clinical deployment readiness, MBBS clinical approval, or authorization to recruit patients or blood donors.
 
 > [!TIP]
-> **CareNexa AI Upgrade Docs & National Fest 2027 Demo Playbook:** See [`docs/CARENEXA_AI_UPGRADE_GUIDE.md`](docs/CARENEXA_AI_UPGRADE_GUIDE.md) (architecture, 14 API endpoints, env vars) and [`docs/CARENEXA_COMPETITION_DEMO_PLAYBOOK.md`](docs/CARENEXA_COMPETITION_DEMO_PLAYBOOK.md) (5-minute live script, 3-minute Judge Q&A bank, and offline backup plan).
+> **CareNexa AI Upgrade Docs, Bangladesh Research Transparency & National Fest 2027 Playbook:** See [`docs/CARENEXA_AI_UPGRADE_GUIDE.md`](docs/CARENEXA_AI_UPGRADE_GUIDE.md) (architecture, 14 API endpoints, env vars), [`docs/BANGLADESH_RESEARCH_TRANSPARENCY_AND_ROADMAP.md`](docs/BANGLADESH_RESEARCH_TRANSPARENCY_AND_ROADMAP.md) (Option 1 production-freeze disclosure, 4-dataset Bangladesh comparison, 7-feature offline artifact audit, and future roadmap), and [`docs/CARENEXA_COMPETITION_DEMO_PLAYBOOK.md`](docs/CARENEXA_COMPETITION_DEMO_PLAYBOOK.md) (5-minute live script, Judge Q&A bank, and offline backup plan).
 
 ---
 **MBBS Doctor Review :** https://drive.google.com/file/d/1JBQHRmgf0NVZ8AgU-xQU2UIBrbQLBDuv/view?usp=sharing <br><br>
@@ -528,7 +528,8 @@ TriNexus-VitaGuard-AI/
 
 - **CareNexa AI Upgrade & Release Deliverables:**
   - [`docs/CARENEXA_AI_UPGRADE_GUIDE.md`](docs/CARENEXA_AI_UPGRADE_GUIDE.md) — CareNexa AI v2.0 architecture, 14 new API endpoints, environment variables, testing commands, and upgrade summary.
-  - [`docs/CARENEXA_COMPETITION_DEMO_PLAYBOOK.md`](docs/CARENEXA_COMPETITION_DEMO_PLAYBOOK.md) — Timed 5-minute National Fest 2027 demo script, 3-minute Judge Q&A bank, and offline backup checklist.
+  - [`docs/BANGLADESH_RESEARCH_TRANSPARENCY_AND_ROADMAP.md`](docs/BANGLADESH_RESEARCH_TRANSPARENCY_AND_ROADMAP.md) — Option 1 scientific credibility audit: locked DiaBD baseline, 4-dataset Bangladesh comparison (WHO STEPS 2018, BDHS 2022, UCI Sylhet, Pabna), forensic audit of the separate 7-feature offline artifact, future multi-model methodology, and bilingual presentation guide.
+  - [`docs/CARENEXA_COMPETITION_DEMO_PLAYBOOK.md`](docs/CARENEXA_COMPETITION_DEMO_PLAYBOOK.md) — Timed 5-minute National Fest 2027 demo script, Judge Q&A bank, and offline backup checklist.
   - [`docs/FINAL_PROJECT_FREEZE_REPORT.md`](docs/FINAL_PROJECT_FREEZE_REPORT.md) — Master cross-agent handover, scientific audit, and release freeze assessment.
   - [`docs/RELEASE_MANIFEST.json`](docs/RELEASE_MANIFEST.json) & [`docs/FINAL_FREEZE_VERIFICATION.json`](docs/FINAL_FREEZE_VERIFICATION.json) — Machine-readable release metadata and test/hash verification records.
   - [`docs/GITHUB_PUBLICATION_SAFETY_CHECKLIST.md`](docs/GITHUB_PUBLICATION_SAFETY_CHECKLIST.md) — Secret, database, dataset-licensing, and repository publication safety audit.

@@ -2,9 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
+  BookOpen,
   CheckCircle2,
+  Compass,
   Database,
   FileCheck2,
+  FlaskConical,
   Lock,
   RefreshCw,
   ShieldAlert,
@@ -460,6 +463,380 @@ function AiGovernanceDashboard({ adminMode = false }) {
                 </div>
               ))}
             </div>
+          </section>
+
+          {/* Section 5: Bangladesh Research Transparency, Dataset Audit & Future Roadmap (Option 1 — Production Locked) */}
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-base sm:text-lg font-extrabold text-[#102A43] inline-flex items-center gap-2">
+                <BookOpen className="w-5 h-5 text-[#0F766E]" aria-hidden="true" />
+                {isBn
+                  ? '৫. বাংলাদেশি গবেষণা স্বচ্ছতা, ডেটাসেট তুলনা ও ভবিষ্যৎ রোডম্যাপ'
+                  : '5. Bangladesh Research Transparency, Dataset Audit & Future Roadmap'}
+              </h2>
+              <span className="px-2.5 py-1 rounded-full bg-[#E6F6F4] border border-[#B2E5DD] text-[#0F766E] text-[11px] font-extrabold">
+                {isBn
+                  ? 'অপশন ১: প্রোডাকশন DiaBD লকড (০.৫১)'
+                  : 'Option 1: Production DiaBD Locked (0.51)'}
+              </span>
+            </div>
+
+            {/* 5.1 Six Plain-Language Scientific Explanations */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              {[
+                {
+                  badgeEn: 'Low Precision (11.59%)',
+                  badgeBn: 'কম প্রিসিশন (১১.৫৯%)',
+                  titleEn: 'Why is DiaBD precision only 11.59%?',
+                  titleBn: 'DiaBD প্রিসিশন মাত্র ১১.৫৯% কেন?',
+                  bodyEn:
+                    'Only 65 of 1,024 locked-test adults (6.35%) had diabetes. Catching 38 of 65 cases (58.46% recall) using 6 non-lab inputs also raises 290 false alerts (38 / 328 = 11.59%). An elevated score means consider a doctor-guided blood test, never a diagnosis.',
+                  bodyBn:
+                    'লকড টেস্টে ১,০২৪ জনের মধ্যে মাত্র ৬৫ জন (৬.৩৫%) ডায়াবেটিস পজিটিভ ছিলেন। রক্ত পরীক্ষা ছাড়া ৬টি তথ্যে ৩৮ জনকে ধরতে গিয়ে (৫৮.৪৬% রিকল) ২৯০ জন সুস্থ মানুষকেও সতর্কতা দেখাতে হয়েছে (৩৮/৩২৮ = ১১.৫৯%)। তাই বেশি স্কোর মানে রোগ নির্ণয় নয়—শুধু ডাক্তারের পরামর্শে সুগার পরীক্ষার ইঙ্গিত।',
+                },
+                {
+                  badgeEn: 'Class Imbalance (~6.3%)',
+                  badgeBn: 'ক্লাস ইমব্যালেন্স (~৬.৩%)',
+                  titleEn: 'Why does class imbalance matter?',
+                  titleBn: 'ডেটায় ক্লাস ইমব্যালেন্স কেন গুরুত্বপূর্ণ?',
+                  bodyEn:
+                    'Because 93.65% of rows are negative, a useless model predicting "No" for everyone scores 93.65% accuracy while catching 0 patients. Our locked model has 69.04% accuracy precisely because it trades raw accuracy for recall — making PR-AUC and confusion counts essential.',
+                  bodyBn:
+                    '৯৩.৬৫% মানুষ ডায়াবেটিসমুক্ত হওয়ায় কোনো অকেজো মডেল সবাইকে "না" বললেও ৯৩.৬৫% অ্যাকিউরেসি পাবে, অথচ একজন রোগীও ধরবে না। তাই আমাদের মডেল ৬৯.০৪% অ্যাকিউরেসির বদলে প্রিসিশন, রিকল, PR-AUC ও ভুলের সংখ্যা সরাসরি প্রকাশ করে।',
+                },
+                {
+                  badgeEn: '290 FP vs 27 FN',
+                  badgeBn: '২৯০ ভুল অ্যালার্ম বনাম ২৭ মিস',
+                  titleEn: 'Why do false positives and missed cases both matter?',
+                  titleBn: 'ভুল অ্যালার্ম ও মিসড কেস—দুটোই কেন ঝুঁকিপূর্ণ?',
+                  bodyEn:
+                    '290 false positives add patient worry, travel cost, and extra load on Upazila Health Complexes. 27 missed cases (including low recall in adults aged <=40: 0/8 in ages 21–30 and 37.78% in 31–40) risk false reassurance and delayed care.',
+                  bodyBn:
+                    '২৯০টি ভুল অ্যালার্ম মানুষের দুশ্চিন্তা, যাতায়াত খরচ ও উপজেলা স্বাস্থ্য কমপ্লেক্সে চাপ বাড়ায়। অন্যদিকে ৬৫ পজিটিভের ২৭টি মিস হওয়া (বিশেষত ২১–৩০ বয়সে ০/৮ এবং ৩১–৪০ বয়সে ৩৭.৭৮% রিকল) ভুল স্বস্তি দিয়ে চিকিৎসায় দেরি ঘটাতে পারে।',
+                },
+                {
+                  badgeEn: 'Bangladesh Data Gaps',
+                  badgeBn: 'বাংলাদেশি ডেটার ঘাটতি',
+                  titleEn: 'Why could new Bangladesh-specific data help?',
+                  titleBn: 'নতুন বাংলাদেশি ডেটা ভবিষ্যতে কীভাবে সাহায্য করতে পারে?',
+                  bodyEn:
+                    'DiaBD lacks waist circumference, sampling weights, and lab FPG confirmation, and has only 8 positives aged 21–30. National surveys (WHO STEPS 2018 & BDHS 2022) enable testing central obesity and calibration — with zero gains promised before experiments.',
+                  bodyBn:
+                    'DiaBD ডেটায় কোমরের মাপ, জাতীয় ওয়েট ও ল্যাব ফাস্টিং গ্লুকোজ নেই; ২১–৩০ বয়সে পজিটিভ মাত্র ৮টি। জাতীয় WHO STEPS 2018 ও BDHS 2022 ডেটায় ভবিষ্যতে কোমরের মাপ ও ক্যালিব্রেশন পরীক্ষা করা যাবে—তবে পরীক্ষার আগে উন্নতির কোনো গ্যারান্টি নেই।',
+                },
+                {
+                  badgeEn: 'Data Ethics & DUA',
+                  badgeBn: 'ডেটা নৈতিকতা ও অনুমতি',
+                  titleEn: 'Why do gated national datasets require permission?',
+                  titleBn: 'গেটেড জাতীয় ডেটাসেটে আনুষ্ঠানিক অনুমতি লাগে কেন?',
+                  bodyEn:
+                    'WHO STEPS 2018 and BDHS 2022 contain citizen health records protected by NIPSOM, WHO, NIPORT, and DHS agreements (non-commercial ethics and publication oversight). CareNexa AI audited public codebooks only and never bypassed access controls.',
+                  bodyBn:
+                    'WHO STEPS 2018 ও BDHS 2022 নাগরিকদের সংবেদনশীল স্বাস্থ্যতথ্য ধারণ করে, যা NIPSOM, WHO, NIPORT ও DHS-এর ডেটা চুক্তির আওতায় সুরক্ষিত। CareNexa AI কেবল পাবলিক কোডবুক যাচাই করেছে—কোনো লগইন বা শর্ত বাইপাস করেনি।',
+                },
+                {
+                  badgeEn: 'Strict Model Isolation',
+                  badgeBn: 'প্রোডাকশন থেকে পৃথকীকরণ',
+                  titleEn: 'Why must research models stay separate from production?',
+                  titleBn: 'গবেষণার মডেল প্রোডাকশন থেকে আলাদা রাখা কেন জরুরি?',
+                  bodyEn:
+                    'Offline research models (such as our 7-feature harmonized artifact or spline candidates) are NOT externally validated or approved. Swapping production silently breaks SHA-256 reproducibility and introduces unverified clinical risk.',
+                  bodyBn:
+                    'অফলাইন গবেষণার মডেল (যেমন ৭-ফিচারের হারমোনাইজড বা স্প্লাইন মডেল) এখনো স্বাধীন ডেটায় যাচাই বা অনুমোদিত নয়। যাচাই ছাড়া প্রোডাকশন বদলালে SHA-256 স্বচ্ছতা নষ্ট হয় এবং অজানা ক্লিনিক্যাল ঝুঁকি তৈরি হতে পারে।',
+                },
+              ].map((card) => (
+                <div
+                  key={card.titleEn}
+                  className="p-4 rounded-2xl bg-white border border-[#DCE7E5] space-y-2 shadow-clinical-xs"
+                >
+                  <span className="inline-block px-2 py-0.5 rounded-full bg-[#F0FDFA] border border-[#CCFBF1] text-[#0F766E] text-[10px] font-extrabold">
+                    {isBn ? card.badgeBn : card.badgeEn}
+                  </span>
+                  <h3 className="text-sm font-extrabold text-[#102A43] leading-snug">
+                    {isBn ? card.titleBn : card.titleEn}
+                  </h3>
+                  <p className="text-xs text-[#475569] leading-relaxed">
+                    {isBn ? card.bodyBn : card.bodyEn}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* 5.2 Community-Based vs. Hospital-Referred Bangladesh Dataset Comparison */}
+            <ClinicalCard padding="p-0" className="overflow-hidden">
+              <div className="px-4 py-3 bg-[#F6FAF9] border-b border-[#DCE7E5] flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-xs sm:text-sm font-extrabold text-[#102A43]">
+                  {isBn
+                    ? 'বাংলাদেশ ডায়াবেটিস ডেটাসেট তুলনা: কমিউনিটি স্ক্রিনিং বনাম হাসপাতাল-রেফার্ড কোহর্ট'
+                    : 'Bangladesh Diabetes Dataset Comparison: Community-Based Screening vs. Hospital-Referred Cohorts'}
+                </h3>
+                <span className="text-[11px] font-semibold text-[#475569]">
+                  {isBn
+                    ? 'কোনো গেটেড মাইক্রোডেটা ডাউনলোড করা হয়নি'
+                    : 'Zero gated microdata downloaded'}
+                </span>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#475569] uppercase text-[10px] font-extrabold">
+                    <tr>
+                      <th className="py-2.5 px-4">{isBn ? 'ডেটাসেট ও ধরন' : 'Dataset & Setting'}</th>
+                      <th className="py-2.5 px-3">{isBn ? 'জনসংখ্যা ও নমুনা' : 'Population & Sample'}</th>
+                      <th className="py-2.5 px-3">{isBn ? 'ফলাফল সংজ্ঞা ও অনুপস্থিত তথ্য' : 'Outcome & Key Gaps'}</th>
+                      <th className="py-2.5 px-3">{isBn ? 'অ্যাক্সেস ও ফিচার সামঞ্জস্য' : 'Access & Compatibility'}</th>
+                      <th className="py-2.5 px-4">{isBn ? 'যথাযথ গবেষণা ব্যবহার' : 'Appropriate Research Use'}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E2E8F0] align-top">
+                    <tr className="hover:bg-[#F8FAFC]">
+                      <td className="py-3 px-4">
+                        <div className="font-extrabold text-[#102A43]">WHO STEPS Bangladesh 2018</div>
+                        <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#15803D] text-[10px] font-bold">
+                          {isBn ? 'কমিউনিটি-ভিত্তিক জাতীয় সার্ভে' : 'Community-Based Survey'}
+                        </span>
+                      </td>
+                      <td className="py-3 px-3 text-[#334155]">
+                        {isBn
+                          ? '১৮–৬৯ বছর, ৮ বিভাগ (৪৯৫ PSU); N = ৮,১৮৫ (৮,০১৮ কোমরের মাপ, ৭,০৫৭ ভেনাস FPG)'
+                          : 'Ages 18–69, all 8 divisions (495 PSUs); N = 8,185 (8,018 waist, 7,057 venous FPG)'}
+                      </td>
+                      <td className="py-3 px-3 text-[#475569]">
+                        {isBn
+                          ? 'ভেনাস ফাস্টিং গ্লুকোজ (mg/dL, >=১২৬) ও ওষুধের তথ্য; পারিবারিক ইতিহাস নেই (০/৪২৫); ৮৮৮ রিফিউজাল কোড ও ১৩৯ গর্ভবতী বাদ দিতে হয়।'
+                          : 'Venous FPG (mg/dL, >=126) + meds; no family history (0/425); strip 888 sentinels & 139 pregnant rows; excludes 70+.'}
+                      </td>
+                      <td className="py-3 px-3 text-[#475569]">
+                        <span className="font-bold text-[#92400E]">
+                          {isBn ? 'WHO লাইসেন্সড অ্যাক্সেস (গেটেড)' : 'WHO Licensed Access (Gated)'}
+                        </span>
+                        <div className="mt-0.5">
+                          {isBn
+                            ? 'DiaBD-র ৭/৮ ফিচার সামঞ্জস্যপূর্ণ + কোমর (m14), তামাক, GPAQ।'
+                            : '7/8 DiaBD features match + waist (m14), tobacco, GPAQ.'}
+                        </div>
+                      </td>
+                      <td className="py-3 px-4 text-[#0F766E] font-medium">
+                        {isBn
+                          ? 'অনুমতি পেলে ৭-ফিচারের স্বাধীন এক্সটার্নাল ভ্যালিডেশন (২১–৬৯) ও পৃথক কোমর/লাইফস্টাইল গবেষণা।'
+                          : 'Upon DUA: 7F external validation (21–69) & separate waist/lifestyle study.'}
+                      </td>
+                    </tr>
+
+                    <tr className="hover:bg-[#F8FAFC]">
+                      <td className="py-3 px-4">
+                        <div className="font-extrabold text-[#102A43]">BDHS 2022 (FR386)</div>
+                        <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#15803D] text-[10px] font-bold">
+                          {isBn ? 'কমিউনিটি-ভিত্তিক জাতীয় সার্ভে' : 'Community-Based Survey'}
+                        </span>
+                      </td>
+                      <td className="py-3 px-3 text-[#334155]">
+                        {isBn
+                          ? '১৮–৯৫+ বছর, ৮ বিভাগ (৬৭৪ ক্লাস্টার); বায়োমার্কার উপ-নমুনা ~১৩,৭৬০ জন পরীক্ষিত'
+                          : 'Ages 18–95+, all 8 divisions (674 clusters); ~13,760 tested in biomarker subsample'}
+                      </td>
+                      <td className="py-3 px-3 text-[#475569]">
+                        {isBn
+                          ? 'ক্যাপিলারি HemoCue প্লাজমা-সমতুল্য FPG (mmol/L, >=৭.০); পূর্ণ ফাইলে ৭৫–৮২% কাঠামোগত অনুপস্থিতি; কোমর ও পারিবারিক ইতিহাস নেই।'
+                          : 'Capillary HemoCue plasma-equiv FPG (mmol/L, >=7.0); 75–82% structural non-subsample missingness; no waist or family history.'}
+                      </td>
+                      <td className="py-3 px-3 text-[#475569]">
+                        <span className="font-bold text-[#92400E]">
+                          {isBn ? 'DHS নিবন্ধিত অ্যাক্সেস (গেটেড)' : 'DHS Registered Access (Gated)'}
+                        </span>
+                        <div className="mt-0.5">
+                          {isBn
+                            ? 'একই ৭/৮ DiaBD ফিচার (২১–৮০ বয়সসহ); কোমরের মডেল যাচাই সম্ভব নয়।'
+                            : 'Same 7/8 DiaBD features (covers 21–80); cannot validate waist models.'}
+                        </div>
+                      </td>
+                      <td className="py-3 px-4 text-[#0F766E] font-medium">
+                        {isBn
+                          ? 'অনুমতি পেলে ৪.৫ বছর পরের টেম্পোরাল এক্সটার্নাল ভ্যালিডেশন (৭-ফিচার)।'
+                          : 'Upon DUA: 4.5-year temporal external validation (7F) & intercept shift check.'}
+                      </td>
+                    </tr>
+
+                    <tr className="hover:bg-[#F8FAFC]">
+                      <td className="py-3 px-4">
+                        <div className="font-extrabold text-[#102A43]">UCI Sylhet Early-Stage Diabetes</div>
+                        <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] text-[10px] font-bold">
+                          {isBn ? 'হাসপাতাল-রেফার্ড (লক্ষণভিত্তিক)' : 'Hospital-Referred Cohort'}
+                        </span>
+                      </td>
+                      <td className="py-3 px-3 text-[#334155]">
+                        {isBn
+                          ? 'সিলেট ডায়াবেটিস হাসপাতালের ৫২০ জন রোগী (৬১.৫% পজিটিভ — তীব্র রেফারেল বায়াস)'
+                          : '520 Sylhet Diabetes Hospital attendees (61.5% positive — severe referral bias)'}
+                      </td>
+                      <td className="py-3 px-3 text-[#475569]">
+                        {isBn
+                          ? 'হাসপাতালের বাইনারি রোগ নির্ণয় ও ১৪টি লক্ষণ প্রশ্ন (পলিইউরিয়া, পলিডিপসিয়া ইত্যাদি); BMI, BP, কোমর ও FPG নেই।'
+                          : 'Clinic diagnosis + 14 binary symptom flags (Polyuria, Polydipsia, etc.); lacks continuous BMI, BP, waist, and FPG.'}
+                      </td>
+                      <td className="py-3 px-3 text-[#475569]">
+                        <span className="font-bold text-[#15803D]">Open (UCI, CC BY 4.0)</span>
+                        <div className="mt-0.5 text-[#B91C1C]">
+                          {isBn ? 'DiaBD-র সাথে অসামঞ্জস্যপূর্ণ (Gate D)।' : 'Incompatible with DiaBD (Decision Gate D).'}
+                        </div>
+                      </td>
+                      <td className="py-3 px-4 text-[#475569]">
+                        {isBn
+                          ? 'শুধু পৃথক লক্ষণভিত্তিক শিক্ষামূলক বিশ্লেষণ — কমিউনিটি স্ক্রিনিং ভ্যালিডেশনে নিষিদ্ধ।'
+                          : 'Strictly separate symptomatic exploration only; never for community screening validation.'}
+                      </td>
+                    </tr>
+
+                    <tr className="hover:bg-[#F8FAFC]">
+                      <td className="py-3 px-4">
+                        <div className="font-extrabold text-[#102A43]">Pabna Diabetes Hospital Table</div>
+                        <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-[#FEE2E2] text-[#B91C1C] text-[10px] font-bold">
+                          {isBn ? 'হাসপাতাল-রেফার্ড (ত্রুটিপূর্ণ/বাতিল)' : 'Hospital-Referred — Excluded'}
+                        </span>
+                      </td>
+                      <td className="py-3 px-3 text-[#334155]">
+                        {isBn
+                          ? '৪৬৫ জন নারীর পাবলিক টেবিল (রেপোতে মূল CSV নেই)'
+                          : '465 women only (secondary summary; raw CSV not in repository)'}
+                      </td>
+                      <td className="py-3 px-3 text-[#475569]">
+                        {isBn
+                          ? 'ইউনিট ও পরিমাপে গুরুতর ত্রুটি: গ্লুকোজ ৫–৪৫, অসম্ভব স্কিনফোল্ড ২৯–৪০৬ মিমি, ৩৩৪/৪৬৫ ইনসুলিন শূন্য (৭১.৮%)।'
+                          : 'Severe unit corruption: glucose 5–45, impossible skinfold 29–406 mm, 334/465 (71.8%) zero insulin, raw count vs pedigree.'}
+                      </td>
+                      <td className="py-3 px-3 text-[#475569]">
+                        <span className="font-bold text-[#B91C1C]">
+                          {isBn ? 'লাইসেন্স অযাচাইকৃত (Gate D & E)' : 'Unverified Provenance (Gate D & E)'}
+                        </span>
+                        <div className="mt-0.5 text-[#B91C1C]">
+                          {isBn ? 'স্কোরিং স্থায়ীভাবে প্রত্যাখ্যাত।' : 'Permanently refused for scoring.'}
+                        </div>
+                      </td>
+                      <td className="py-3 px-4 text-[#B91C1C] font-medium">
+                        {isBn
+                          ? 'ব্যবহার অযোগ্য (NOT EVALUABLE) — মনগড়া ইউনিট গুণক ব্যবহার নিষিদ্ধ।'
+                          : 'NOT EVALUABLE — retained only as a negative data-quality audit case study.'}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </ClinicalCard>
+
+            {/* 5.3 Separate 7-Feature Harmonized Offline Research Artifact */}
+            <ClinicalCard className="border-l-4 !border-l-[#0284C7] bg-[#F8FBFF]">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="space-y-1">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#0369A1]">
+                    <FlaskConical className="w-3.5 h-3.5" aria-hidden="true" />
+                    {isBn
+                      ? 'পৃথক অফলাইন গবেষণা আর্টিফ্যাক্ট (প্রোডাকশনে লোড করা নয়)'
+                      : 'SEPARATE OFFLINE RESEARCH ARTIFACT — NOT IN PRODUCTION'}
+                  </span>
+                  <h3 className="text-sm sm:text-base font-extrabold text-[#102A43] font-mono break-all">
+                    d1_7feat_steps_bdhs_harmonized_xgb_platt_research_v1.joblib
+                  </h3>
+                </div>
+                <span className="px-2.5 py-1 rounded-full bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] text-[11px] font-extrabold">
+                  {isBn ? 'এক্সটার্নাল ভ্যালিডেশন বাকি' : 'NOT EXTERNALLY VALIDATED'}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3 text-xs text-[#334155]">
+                <ul className="space-y-1 list-disc pl-4">
+                  <li>
+                    <strong>{isBn ? 'অবস্থান ও SHA-256:' : 'Verified File & SHA-256:'}</strong>{' '}
+                    <span className="font-mono">1,161,689</span> B ·{' '}
+                    <span className="font-mono">f45d4ef481c0e855…</span>
+                  </li>
+                  <li>
+                    <strong>{isBn ? 'প্রশিক্ষণ ডেটা ও ৭ ফিচার:' : 'Training & 7 Features:'}</strong>{' '}
+                    {isBn
+                      ? 'শুধু DiaBD ট্রেনিং সারি (৪,০৯৫); family_diabetes বাদ দেওয়া হয়েছে কারণ STEPS 2018 (০/৪২৫) ও BDHS 2022-এ এটি নেই।'
+                      : 'Trained ONLY on DiaBD train rows (4,095; locked 1,024 test untouched). Drops family_diabetes (absent in STEPS 2018 & BDHS 2022).'}
+                  </li>
+                </ul>
+                <ul className="space-y-1 list-disc pl-4">
+                  <li>
+                    <strong>{isBn ? 'অভ্যন্তরীণ নেস্টেড-CV ফলাফল:' : 'Internal 5x5 Nested-CV (DiaBD Train):'}</strong>{' '}
+                    ROC-AUC <span className="font-mono font-bold">0.7230</span> (vs 8F 0.7213), PR-AUC{' '}
+                    <span className="font-mono font-bold">0.1474</span> (Δ +0.0006, 95% CI [-0.0044, +0.0061]), Platt Brier{' '}
+                    <span className="font-mono font-bold">0.05677</span>.
+                  </li>
+                  <li>
+                    <strong>{isBn ? 'সতর্কতা:' : 'Guardrail:'}</strong>{' '}
+                    {isBn
+                      ? 'নামটি কেবল স্কিমা সামঞ্জস্য বোঝায়—এক্সটার্নাল ভ্যালিডেশন বা ক্লিনিক্যাল প্রস্তুতি নয়। প্রোডাকশন API কখনো এটি লোড করে না।'
+                      : 'Filename reflects schema alignment ONLY — NOT external validation or clinical readiness. Strictly isolated from backend/app/.'}
+                  </li>
+                </ul>
+              </div>
+            </ClinicalCard>
+
+            {/* 5.4 Phased Future Bangladesh Research Roadmap */}
+            <ClinicalCard>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 className="text-sm font-extrabold text-[#102A43] inline-flex items-center gap-2">
+                  <Compass className="w-4 h-4 text-[#0F766E]" aria-hidden="true" />
+                  {isBn
+                    ? 'ভবিষ্যৎ বাংলাদেশ-কেন্দ্রিক মডেল উন্নয়ন রোডম্যাপ (পরীক্ষার আগে কোনো উন্নতির প্রতিশ্রুতি নয়)'
+                    : 'Future Bangladesh-Specific Research Roadmap (No Pre-Experiment Performance Promises)'}
+                </h3>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                {[
+                  {
+                    step: 'Phase 1',
+                    titleEn: 'DUA & Ethics Clearance',
+                    titleBn: 'ডেটা চুক্তি ও নৈতিক অনুমোদন',
+                    descEn:
+                      'Obtain lawful WHO STEPS 2018 (4 non-commercial/co-authorship terms), DHS Program BDHS 2022 access, and BMRC/IRB protocol approval.',
+                    descBn:
+                      'WHO STEPS 2018 (৪ শর্তসহ) ও BDHS 2022-এর বৈধ গবেষক অনুমতি এবং BMRC/IRB নৈতিক প্রোটোকল অনুমোদন সংগ্রহ।',
+                  },
+                  {
+                    step: 'Phase 2',
+                    titleEn: 'Zero-Tuning 7F External Validation',
+                    titleBn: '৭-ফিচারের এক্সটার্নাল ভ্যালিডেশন',
+                    descEn:
+                      'Score the frozen 7F offline artifact on STEPS 2018 (21–69, venous FPG) and BDHS 2022 (21–80, HemoCue FPG), separating undiagnosed (L1) vs treated (L2).',
+                    descBn:
+                      'অনুমোদিত STEPS 2018 (২১–৬৯) ও BDHS 2022 (২১–৮০) ডেটায় অফলাইন ৭-ফিচার মডেল যাচাই এবং অশনাক্ত (L1) বনাম চিকিৎসাপ্রাপ্ত (L2) কেস আলাদা করা।',
+                  },
+                  {
+                    step: 'Phase 3',
+                    titleEn: 'Waist & Multi-Model Benchmark',
+                    titleBn: 'কোমরের মাপ ও মাল্টি-মডেল বেঞ্চমার্ক',
+                    descEn:
+                      'Evaluate Logistic Regression, XGBoost, LightGBM, and CatBoost via PSU-grouped nested CV adding waist/WHtR & tobacco, audited by PR curves, calibration, subgroups, and Decision-Curve Analysis.',
+                    descBn:
+                      'PSU-গ্রুপড নেস্টেড CV-তে কোমরের মাপ, WHtR ও তামাকসহ Logistic Regression, XGBoost, LightGBM ও CatBoost তুলনা—PR কার্ভ, ক্যালিব্রেশন, বয়স সাবগ্রুপ ও Decision-Curve Analysis সহ।',
+                  },
+                  {
+                    step: 'Phase 4',
+                    titleEn: 'Prospective Clinical Study',
+                    titleBn: 'প্রস্পেক্টিভ ক্লিনিক্যাল ভ্যালিডেশন',
+                    descEn:
+                      'Conduct a BMRC/DGHS-reviewed prospective urban & rural Bangladesh study against paired FPG + HbA1c/OGTT under clinician oversight before any clinical deployment.',
+                    descBn:
+                      'ক্লিনিক্যাল ব্যবহারের আগে বাংলাদেশের শহর ও গ্রামে চিকিৎসকের তত্ত্বাবধানে FPG ও HbA1c/OGTT পরীক্ষার বিপরীতে BMRC/DGHS অনুমোদিত প্রস্পেক্টিভ গবেষণা।',
+                  },
+                ].map((phase) => (
+                  <div
+                    key={phase.step}
+                    className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5"
+                  >
+                    <span className="inline-block px-2 py-0.5 rounded-md bg-[#0F766E] text-white text-[10px] font-extrabold">
+                      {phase.step}
+                    </span>
+                    <div className="font-extrabold text-[#102A43]">
+                      {isBn ? phase.titleBn : phase.titleEn}
+                    </div>
+                    <p className="text-[#475569] leading-relaxed">
+                      {isBn ? phase.descBn : phase.descEn}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </ClinicalCard>
           </section>
 
           {!adminMode && (
