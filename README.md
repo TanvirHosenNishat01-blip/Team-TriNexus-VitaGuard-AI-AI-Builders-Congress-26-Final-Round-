@@ -11,6 +11,8 @@ VitaGuard AI is a bilingual (Bengali and English) screening-support, health-educ
 > This repository is an academic and competition research prototype. It does **not** claim Bangladesh Medical Research Council (BMRC) approval, Directorate General of Health Services (DGHS) approval, clinical validation, diagnostic certification, hospital partnerships, real-world clinical deployment readiness, or authorization to recruit patients or blood donors.
 
 ---
+**MBBS Doctor Review :** https://drive.google.com/file/d/1JBQHRmgf0NVZ8AgU-xQU2UIBrbQLBDuv/view?usp=sharing <br><br>
+**Live Project Demo:** https://vitaguard.darpannest.online/dashboard <br><br>
 
 ## 📸 Project Screenshots (Current UI)
 
