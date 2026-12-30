@@ -466,12 +466,16 @@ const STRINGS = {
 };
 
 Object.assign(STRINGS.en, {
-  brandSub: "TriNexus · Health Screening & Guide",
+  brandSub: "CareNexa AI · Bilingual Health Screening & Education",
   skipToContent: "Skip to main content",
   openMenu: "Open navigation menu",
   closeMenu: "Close navigation menu",
   navBdScreen: "BD Screening",
   navPathways: "4 Risk Pathways",
+  navAssistant: "Health Assistant",
+  navGovernance: "AI Governance",
+  navPlanner: "Action Plan",
+  navReminders: "Reminders",
   navAwareness: "Videos & Guides",
   navBloodDemo: "Blood (Demo)",
   navEvalAudit: "Model Audit",
@@ -503,16 +507,20 @@ Object.assign(STRINGS.en, {
   navDevices: "Home Devices",
   navBriefing: "Briefing",
   navAdminSecurity: "AI & Security",
-  footerDisclaimer: "Research screening-support and health-education prototype. Not a substitute for professional medical diagnosis or prescriptions.",
+  footerDisclaimer: "CareNexa AI (upgraded from VitaGuard AI research baseline) is an explainable screening-support and health-education prototype. Not clinically validated and not a substitute for professional medical diagnosis or prescriptions.",
 });
 
 Object.assign(STRINGS.bn, {
-  brandSub: "ট্রাইনেক্সাস · প্রাথমিক স্বাস্থ্য যাচাই ও গাইড",
+  brandSub: "কেয়ারনেক্সা এআই · দ্বিভাষিক স্বাস্থ্য যাচাই ও শিক্ষা",
   skipToContent: "মূল বিষয়বস্তুতে যান",
   openMenu: "মেনু খুলুন",
   closeMenu: "মেনু বন্ধ করুন",
   navBdScreen: "প্রাথমিক যাচাই",
   navPathways: "৪টি যাচাই পথ",
+  navAssistant: "স্বাস্থ্য সহায়ক",
+  navGovernance: "AI গভর্নেন্স",
+  navPlanner: "করণীয় তালিকা",
+  navReminders: "রিমাইন্ডার",
   navAwareness: "ভিডিও ও সচেতনতা",
   navBloodDemo: "রক্তদাতা (ডেমো)",
   navEvalAudit: "মডেল স্বচ্ছতা",
@@ -544,7 +552,7 @@ Object.assign(STRINGS.bn, {
   navDevices: "স্বাস্থ্য যন্ত্র",
   navBriefing: "ব্রিফিং",
   navAdminSecurity: "AI ও নিরাপত্তা",
-  footerDisclaimer: "প্রাথমিক স্বাস্থ্য ঝুঁকি যাচাই ও সচেতনতার গবেষণা সহায়ক। এটি কোনো চিকিৎসকের রোগ নির্ণয় বা প্রেসক্রিপশনের বিকল্প নয়।",
+  footerDisclaimer: "কেয়ারনেক্সা এআই (ভিটাগার্ড এআই গবেষণা ভিত্তি থেকে উন্নীত) একটি ব্যাখ্যাযোগ্য স্বাস্থ্য স্ক্রিনিং-সহায়তা ও শিক্ষা প্রোটোটাইপ। এটি ক্লিনিক্যালি ভ্যালিডেটেড নয় এবং চিকিৎসকের রোগ নির্ণয় বা প্রেসক্রিপশনের বিকল্প নয়।",
 });
 
 export default STRINGS;

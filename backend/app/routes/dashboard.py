@@ -464,11 +464,19 @@ def assign_clinical_guideline(
     if payload.assessment_id and "_" in payload.assessment_id:
         prefix, raw_id = payload.assessment_id.split("_", 1)
         if raw_id.isdigit():
-            rec_kind = "diabetes" if prefix == "d" else "heart" if prefix == "c" else None
-            if rec_kind:
+            rec_kinds = (
+                ["diabd", "who_chart"]
+                if prefix == "bd"
+                else ["diabetes"]
+                if prefix == "d"
+                else ["heart"]
+                if prefix == "c"
+                else []
+            )
+            if rec_kinds:
                 open_reviews = db.query(ScreeningReview).filter(
                     ScreeningReview.patient_id == patient.id,
-                    ScreeningReview.record_kind == rec_kind,
+                    ScreeningReview.record_kind.in_(rec_kinds),
                     ScreeningReview.record_id == int(raw_id),
                     ScreeningReview.status != "seen",
                 ).all()

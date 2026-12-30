@@ -4,11 +4,21 @@ from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
 from sqlalchemy.orm import Session
 from app.database.database import get_db
-from app.models.models import PredictionRecord, CardioPredictionRecord, ScreeningReview, User
+from app.models.models import (
+    Appointment,
+    AuditLog,
+    BangladeshScreeningRecord,
+    CardioPredictionRecord,
+    ClinicalGuideline,
+    PredictionRecord,
+    ScreeningReview,
+    User,
+)
 from app.auth import get_current_user
 from app.services.care_access import doctor_can_access_patient
 from app.services.diabetes_service import SYNTHETIC_PROFILES, run_synthetic_profile
 from app.services.model_service import CLEVELAND_PROFILES, run_cleveland_demo
+from app.services.notify import notify
 
 from app.services.pima_archive import archive_metadata, reject_archive_use
 
@@ -90,6 +100,14 @@ async def cleveland_demo(request: Request):
 
 
 def _owned_record(db: Session, user: User, kind: str, record_id: int):
+    if kind in {"diabd", "who_chart", "bangladesh"}:
+        q = db.query(BangladeshScreeningRecord).filter(
+            BangladeshScreeningRecord.id == record_id,
+            BangladeshScreeningRecord.user_id == user.id,
+        )
+        if kind in {"diabd", "who_chart"}:
+            q = q.filter(BangladeshScreeningRecord.pathway == kind)
+        return q.first()
     if kind == "diabetes":
         return db.query(PredictionRecord).filter(
             PredictionRecord.id == record_id,
@@ -115,7 +133,56 @@ def request_review(
     record = _owned_record(db, current_user, kind, payload.record_id)
     if not record:
         raise HTTPException(status_code=404, detail="That saved screening was not found on your account.")
-    reject_archive_use(kind)
+    if kind in {"diabetes", "heart"}:
+        reject_archive_use(kind)
+    normalized_kind = record.pathway if isinstance(record, BangladeshScreeningRecord) else kind
+    existing = db.query(ScreeningReview).filter(
+        ScreeningReview.patient_id == current_user.id,
+        ScreeningReview.record_kind == normalized_kind,
+        ScreeningReview.record_id == record.id,
+        ScreeningReview.status == "open",
+    ).first()
+    if not existing:
+        existing = ScreeningReview(
+            patient_id=current_user.id,
+            record_kind=normalized_kind,
+            record_id=record.id,
+            status="open",
+        )
+        db.add(existing)
+        db.flush()
+    authorized_doctor_ids = {
+        row[0]
+        for row in db.query(Appointment.doctor_id)
+        .filter(Appointment.patient_id == current_user.id, Appointment.status == "confirmed")
+        .all()
+    } | {
+        row[0]
+        for row in db.query(ClinicalGuideline.doctor_id)
+        .filter(ClinicalGuideline.patient_id == current_user.id)
+        .all()
+    }
+    for doc_id in authorized_doctor_ids:
+        notify(
+            db,
+            doc_id,
+            "review",
+            "New Bangladesh screening review request",
+            "নতুন বাংলাদেশ স্ক্রিনিং রিভিউ অনুরোধ",
+            f"A connected patient requested clinical follow-up review on a saved {normalized_kind} record.",
+            f"আপনার সংযুক্ত রোগী একটি সংরক্ষিত {normalized_kind} স্ক্রিনিং রেকর্ডের পর্যালোচনা চেয়েছেন।",
+            "/doctor/dashboard?tab=reviews",
+        )
+    db.add(AuditLog(user_id=current_user.id, action="SCREENING_REVIEW_REQUESTED", details=f"kind={normalized_kind};record_id={record.id}"))
+    db.commit()
+    db.refresh(existing)
+    return {
+        "id": existing.id,
+        "status": existing.status,
+        "kind": normalized_kind,
+        "record_id": record.id,
+        "has_authorized_doctor": bool(authorized_doctor_ids),
+    }
 
 
 @router.get("/doctor/reviews")
@@ -134,15 +201,26 @@ def list_reviews(
         record = _owned_record(db, patient, row.record_kind, row.record_id)
         if not record:
             continue
+        is_bd = isinstance(record, BangladeshScreeningRecord)
+        assessment_id = (
+            f"bd_{row.record_id}"
+            if is_bd
+            else f"{'d' if row.record_kind == 'diabetes' else 'c'}_{row.record_id}"
+        )
+        meta = (
+            {"historical_only": False, "pathway": record.pathway, "risk_label": record.risk_label}
+            if is_bd
+            else archive_metadata(row.record_kind)
+        )
         payload.append({
             "id": row.id,
             "status": row.status,
             "kind": row.record_kind,
             "record_id": row.record_id,
-            "assessment_id": f"{'d' if row.record_kind == 'diabetes' else 'c'}_{row.record_id}",
+            "assessment_id": assessment_id,
             "patient_id": patient.id,
             "patient_name": (patient.full_name or patient.name or patient.username or "Patient"),
-            **archive_metadata(row.record_kind),
+            **meta,
             "created_at": row.created_at.strftime("%Y-%m-%d") if row.created_at else "",
         })
     return {"reviews": payload}
@@ -159,4 +237,19 @@ def mark_review_seen(
     review = db.query(ScreeningReview).filter(ScreeningReview.id == review_id).first()
     if not review or not doctor_can_access_patient(db, current_user, review.patient_id):
         raise HTTPException(status_code=404, detail="Review request not found.")
-    reject_archive_use(review.record_kind)
+    if review.record_kind in {"diabetes", "heart"}:
+        reject_archive_use(review.record_kind)
+    review.status = "seen"
+    db.add(AuditLog(user_id=current_user.id, action="SCREENING_REVIEW_SEEN", details=f"review_id={review.id};kind={review.record_kind}"))
+    notify(
+        db,
+        review.patient_id,
+        "review",
+        "Doctor viewed your screening review request",
+        "ডাক্তার আপনার স্ক্রিনিং রিভিউ অনুরোধ দেখেছেন",
+        "Your authorized doctor marked your saved screening request as seen.",
+        "আপনার অনুমোদিত ডাক্তার আপনার সংরক্ষিত স্ক্রিনিং অনুরোধটি দেখেছেন।",
+        "/dashboard?section=records",
+    )
+    db.commit()
+    return {"id": review.id, "status": review.status}

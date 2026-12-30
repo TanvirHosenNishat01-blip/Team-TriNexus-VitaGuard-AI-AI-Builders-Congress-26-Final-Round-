@@ -383,6 +383,8 @@ def google_auth(payload: GoogleAuthPayload, db: Session = Depends(get_db)):
 def get_user_profile(current_user: Optional[User] = Depends(get_current_user)):
     if not current_user:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Not authenticated")
+    if getattr(current_user, "is_active", 1) == 0:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="This account has been disabled.")
     media_summary = get_user_media_summary(current_user.id)
     return {
         "id": current_user.id,

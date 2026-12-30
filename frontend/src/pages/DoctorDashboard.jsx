@@ -9,6 +9,7 @@ import Appointments from '../components/Appointments';
 import NotificationCenter from '../components/NotificationCenter';
 import UserAvatar from '../components/ui/UserAvatar';
 import DocumentPreviewModal from '../components/ui/DocumentPreviewModal';
+import BilingualReportModal from '../components/BilingualReportModal';
 import { DOCTOR_SPECIALTIES, formatSpecialtyLabel } from '../constants/specialties';
 import { AVATAR_ACCEPT, DOCUMENT_ACCEPT, uploadUserMedia, validateSelectedFile } from '../utils/mediaUpload';
 
@@ -30,6 +31,7 @@ function DoctorDashboard() {
   const [mediaBusy, setMediaBusy] = useState('');
   const [mediaNotice, setMediaNotice] = useState('');
   const [docPreview, setDocPreview] = useState(null);
+  const [pdfRecordId, setPdfRecordId] = useState(null);
 
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -861,18 +863,29 @@ function DoctorDashboard() {
                                 >
                                   {item.status}
                                 </span>
-                                <button
-                                  onClick={() => openModal(patient, item)}
-                                  className="px-3 py-1 bg-clinical-navy hover:bg-clinical-navy-light text-white rounded-md text-[11px] font-bold shadow-xs transition cursor-pointer"
-                                >
-                                  {item.existing_advice
-                                    ? isBn
-                                      ? 'দেখুন / সম্পাদনা'
-                                      : 'View / Update Advice'
-                                    : isBn
-                                    ? 'পরীক্ষা ও পরামর্শ'
-                                    : 'Inspect & Advise'}
-                                </button>
+                                <div className="flex items-center gap-1.5">
+                                  {String(item.id || '').startsWith('bd_') && (
+                                    <button
+                                      type="button"
+                                      onClick={() => setPdfRecordId(Number(String(item.id).replace(/^bd_/, '')))}
+                                      className="px-2.5 py-1 bg-white hover:bg-[#F0FDFA] text-[#0F766E] border border-[#99F6E4] rounded-md text-[11px] font-bold transition cursor-pointer"
+                                    >
+                                      {isBn ? 'PDF রিপোর্ট' : 'PDF Report'}
+                                    </button>
+                                  )}
+                                  <button
+                                    onClick={() => openModal(patient, item)}
+                                    className="px-3 py-1 bg-clinical-navy hover:bg-clinical-navy-light text-white rounded-md text-[11px] font-bold shadow-xs transition cursor-pointer"
+                                  >
+                                    {item.existing_advice
+                                      ? isBn
+                                        ? 'দেখুন / সম্পাদনা'
+                                        : 'View / Update Advice'
+                                      : isBn
+                                      ? 'পরীক্ষা ও পরামর্শ'
+                                      : 'Inspect & Advise'}
+                                  </button>
+                                </div>
                               </div>
                             </div>
                           ))}
@@ -1158,6 +1171,12 @@ function DoctorDashboard() {
         title={docPreview?.title || ''}
         subtitle={docPreview?.subtitle || ''}
         isBn={isBn}
+      />
+
+      <BilingualReportModal
+        isOpen={Boolean(pdfRecordId)}
+        onClose={() => setPdfRecordId(null)}
+        recordId={pdfRecordId}
       />
     </div>
   );

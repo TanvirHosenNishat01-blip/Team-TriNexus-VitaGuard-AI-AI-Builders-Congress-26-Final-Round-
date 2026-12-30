@@ -30,10 +30,14 @@ import NotificationCenter from '../components/NotificationCenter';
 import JourneyTimeline from '../components/JourneyTimeline';
 import UserAvatar from '../components/ui/UserAvatar';
 import DocumentPreviewModal from '../components/ui/DocumentPreviewModal';
+import ActionPlannerPanel from '../components/ActionPlannerPanel';
+import FollowUpRemindersPanel from '../components/FollowUpRemindersPanel';
+import UnifiedInsightPanel from '../components/UnifiedInsightPanel';
+import BilingualReportModal from '../components/BilingualReportModal';
 import { AVATAR_ACCEPT, DOCUMENT_ACCEPT, uploadUserMedia, validateSelectedFile } from '../utils/mediaUpload';
 import { formatSpecialtyLabel } from '../constants/specialties';
 
-const VALID_SECTIONS = new Set(['overview', 'records', 'appointments', 'profile']);
+const VALID_SECTIONS = new Set(['overview', 'planner', 'reminders', 'records', 'appointments', 'profile']);
 
 function Dashboard() {
   const [userData, setUserData] = useState(null);
@@ -55,6 +59,8 @@ function Dashboard() {
   const [mediaNotice, setMediaNotice] = useState('');
   const [mediaBusy, setMediaBusy] = useState('');
   const [docPreview, setDocPreview] = useState(null);
+  const [summaryPdfOpen, setSummaryPdfOpen] = useState(false);
+  const [recordPdfId, setRecordPdfId] = useState(null);
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -499,8 +505,31 @@ function Dashboard() {
             </div>
           )}
 
+          <UnifiedInsightPanel
+            onOpenSummaryReport={() => setSummaryPdfOpen(true)}
+            onNavigateTab={(sec) => navigate(`/dashboard?section=${sec}`)}
+          />
+
           <JourneyTimeline />
         </>
+      )}
+
+      {/* ================================================================= */}
+      {/* VIEW 1B: SMART HEALTH ACTION PLANNER (/dashboard?section=planner) */}
+      {/* ================================================================= */}
+      {activeSection === 'planner' && (
+        <div className="space-y-4">
+          <ActionPlannerPanel />
+        </div>
+      )}
+
+      {/* ================================================================= */}
+      {/* VIEW 1C: FOLLOW-UP REMINDERS (/dashboard?section=reminders)       */}
+      {/* ================================================================= */}
+      {activeSection === 'reminders' && (
+        <div className="space-y-4">
+          <FollowUpRemindersPanel />
+        </div>
       )}
 
       {/* ================================================================= */}
@@ -634,7 +663,17 @@ function Dashboard() {
                                   ? record.risk_level
                                   : '—'}
                               </td>
-                              <td className="py-3.5 px-3.5 text-right whitespace-nowrap">
+                              <td className="py-3.5 px-3.5 text-right whitespace-nowrap space-x-1">
+                                {(record.pathway === 'diabd' || record.pathway === 'who_chart') && record.raw_id && (
+                                  <MedicalButton
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => setRecordPdfId(record.raw_id)}
+                                    leftIcon={<FileText className="w-3.5 h-3.5" />}
+                                  >
+                                    {isBn ? 'PDF' : 'PDF'}
+                                  </MedicalButton>
+                                )}
                                 <MedicalButton
                                   variant="ghost"
                                   size="sm"
@@ -1051,6 +1090,18 @@ function Dashboard() {
         title={docPreview?.title || ''}
         subtitle={docPreview?.subtitle || ''}
         isBn={isBn}
+      />
+
+      <BilingualReportModal
+        isOpen={summaryPdfOpen}
+        onClose={() => setSummaryPdfOpen(false)}
+        summaryMode
+      />
+
+      <BilingualReportModal
+        isOpen={Boolean(recordPdfId)}
+        onClose={() => setRecordPdfId(null)}
+        recordId={recordPdfId}
       />
     </PageContainer>
   );

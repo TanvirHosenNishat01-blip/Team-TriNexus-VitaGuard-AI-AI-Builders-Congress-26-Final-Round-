@@ -25,6 +25,8 @@ import {
   Building2,
   MessageSquare,
   Cpu,
+  Sparkles,
+  BellRing,
 } from 'lucide-react';
 import { getDashboardPath } from '../utils/roles';
 import { useAuth } from '../context/AuthContext';
@@ -35,8 +37,11 @@ const ROLE_NAV_CONFIG = {
   patient: [
     { to: '/dashboard', key: 'navOverview', icon: LayoutDashboard, exact: true },
     { to: '/assessment', key: 'navAssessment', icon: Stethoscope, matchPrefix: ['/assessment', '/predict', '/bangladesh'] },
+    { to: '/dashboard?section=planner', key: 'navPlanner', icon: ClipboardCheck },
+    { to: '/dashboard?section=reminders', key: 'navReminders', icon: BellRing },
     { to: '/dashboard?section=records', key: 'navRecords', icon: FileText },
     { to: '/dashboard?section=appointments', key: 'navAppointments', icon: Calendar },
+    { to: '/assistant', key: 'navAssistant', icon: Sparkles },
     { to: '/doctors', key: 'navDoctors', icon: Users },
     { to: '/messages', key: 'navMessages', icon: MessageSquare },
     { to: '/dashboard?section=profile', key: 'navProfile', icon: User },
@@ -56,18 +61,21 @@ const ROLE_NAV_CONFIG = {
     { to: '/admin/dashboard?tab=coordination', key: 'navAdminCoord', icon: MessageSquare },
     { to: '/admin/dashboard?tab=notices', key: 'navAdminSettings', icon: Bell },
     { to: '/admin/dashboard?tab=audits', key: 'navAdminAudits', icon: History },
+    { to: '/admin/dashboard?tab=governance', key: 'navGovernance', icon: ShieldCheck },
     { to: '/admin/dashboard?tab=security', key: 'navAdminSecurity', icon: Settings },
   ],
   guest: [
     { to: '/bangladesh', key: 'navBdScreen', icon: Globe },
     { to: '/assessment', key: 'navPathways', icon: Stethoscope, matchPrefix: ['/assessment', '/predict'] },
+    { to: '/assistant', key: 'navAssistant', icon: Sparkles },
     { to: '/hospitals', key: 'navHospitals', icon: Building2 },
     { to: '/notices', key: 'navPublicNotices', icon: Bell },
     { to: '/awareness', key: 'navAwareness', icon: BookOpen },
     { to: '/knowledge', key: 'navKnowledge', icon: FileText, matchPrefix: ['/knowledge'] },
     { to: '/devices', key: 'navDevices', icon: Cpu },
     { to: '/blood', key: 'navBloodDemo', icon: Droplets },
-    { to: '/evaluation', key: 'navEvalAudit', icon: BarChart3, matchPrefix: ['/evaluation', '/explain', '/fairness', '/presentation', '/architecture', '/security', '/data', '/governance', '/audit', '/pitchdeck'] },
+    { to: '/governance', key: 'navGovernance', icon: ShieldCheck },
+    { to: '/evaluation', key: 'navEvalAudit', icon: BarChart3, matchPrefix: ['/evaluation', '/explain', '/fairness', '/presentation', '/architecture', '/security', '/data', '/audit', '/pitchdeck'] },
   ],
 };
 
@@ -168,7 +176,7 @@ function Navbar() {
             </div>
             <div className="min-w-0">
               <div className="text-sm sm:text-lg font-extrabold text-[#12304A] leading-tight tracking-tight">
-                VitaGuard AI
+                CareNexa AI
               </div>
               <div className="text-[11px] text-[#0D9488] font-semibold tracking-wide truncate max-w-[180px] sm:max-w-none">
                 {t('brandSub')}
@@ -294,7 +302,7 @@ function Navbar() {
                     key={item.to}
                     to={item.to}
                     aria-current={active ? 'page' : undefined}
-                    className={`inline-flex items-center gap-2 min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] ${
+                    className={`inline-flex items-center gap-1.5 min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] ${
                       active
                         ? 'bg-[#E6F6F4] text-[#0F766E] border border-[#99E2D8] font-bold'
                         : 'text-[#334E68] border border-transparent hover:bg-white hover:text-[#0F766E]'

@@ -278,3 +278,80 @@ class BangladeshScreeningRecord(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
 
     user = relationship("User", back_populates="bangladesh_screenings")
+
+
+class ActionPlan(Base):
+    __tablename__ = "action_plans"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    source_screening_id = Column(Integer, ForeignKey("bangladesh_screenings.id"), nullable=True, index=True)
+    pathway = Column(String(20), nullable=False)  # "diabd" | "who_chart" | "general"
+    rule_version = Column(String(40), nullable=False, default="carenexa.action.v1")
+    risk_summary_en = Column(Text, nullable=False)
+    risk_summary_bn = Column(Text, nullable=False)
+    disclaimer_en = Column(Text, nullable=False)
+    disclaimer_bn = Column(Text, nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    items = relationship("ActionPlanItem", back_populates="plan", cascade="all, delete-orphan")
+
+
+class ActionPlanItem(Base):
+    __tablename__ = "action_plan_items"
+
+    id = Column(Integer, primary_key=True, index=True)
+    plan_id = Column(Integer, ForeignKey("action_plans.id"), nullable=False, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    category = Column(String(40), nullable=False)  # clinician_prep | measurement | lifestyle_education | warning_signs
+    priority = Column(String(20), nullable=False, default="standard")  # high | standard
+    title_en = Column(String(200), nullable=False)
+    title_bn = Column(String(200), nullable=False)
+    detail_en = Column(Text, nullable=False)
+    detail_bn = Column(Text, nullable=False)
+    rule_reason_en = Column(Text, nullable=True)
+    rule_reason_bn = Column(Text, nullable=True)
+    linked_article_id = Column(String(80), nullable=True)
+    linked_route = Column(String(120), nullable=True)
+    is_completed = Column(Integer, nullable=False, default=0)
+    completed_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    plan = relationship("ActionPlan", back_populates="items")
+
+
+class ReminderPreference(Base):
+    __tablename__ = "reminder_preferences"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, unique=True, index=True)
+    opted_in = Column(Integer, nullable=False, default=0)
+    consent_version = Column(String(40), nullable=False, default="2026-12-30.reminders.v1")
+    browser_notifications_enabled = Column(Integer, nullable=False, default=0)
+    measurement_reminders = Column(Integer, nullable=False, default=1)
+    appointment_reminders = Column(Integer, nullable=False, default=1)
+    education_reminders = Column(Integer, nullable=False, default=1)
+    recheck_interval_days = Column(Integer, nullable=False, default=30)
+    accepted_at = Column(DateTime, nullable=True)
+    revoked_at = Column(DateTime, nullable=True)
+    updated_at = Column(DateTime, default=datetime.utcnow)
+
+
+class FollowUpReminder(Base):
+    __tablename__ = "follow_up_reminders"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    category = Column(String(30), nullable=False)  # measurement | appointment | education | clinician_followup
+    source_type = Column(String(30), nullable=False, default="manual")  # diabd | who_chart | appointment | manual
+    source_id = Column(Integer, nullable=True)
+    title_en = Column(String(200), nullable=False)
+    title_bn = Column(String(200), nullable=False)
+    body_en = Column(Text, nullable=False)
+    body_bn = Column(Text, nullable=False)
+    link = Column(String(160), nullable=True)
+    due_at = Column(DateTime, nullable=False, index=True)
+    status = Column(String(20), nullable=False, default="scheduled")  # scheduled | notified | completed | cancelled
+    notified_at = Column(DateTime, nullable=True)
+    completed_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)

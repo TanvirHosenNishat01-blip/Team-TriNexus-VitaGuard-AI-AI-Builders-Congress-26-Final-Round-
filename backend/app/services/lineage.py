@@ -13,6 +13,7 @@ PATHWAYS = {
         "shap": "local_treeshap",
         "meaning": "Uncalibrated screening score. Not a personal probability and not a diagnosis.",
         "saved": False,
+        "saved_when_signed_in": True,
     },
     "who_chart": {
         "id": "who_chart",
@@ -22,6 +23,7 @@ PATHWAYS = {
         "shap": "none",
         "meaning": "Published chart cell for ages 40-74. Not a trained model.",
         "saved": False,
+        "saved_when_signed_in": True,
     },
     "cleveland": {
         "id": "cleveland",

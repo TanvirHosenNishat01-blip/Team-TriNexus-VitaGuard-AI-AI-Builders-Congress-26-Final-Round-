@@ -150,10 +150,61 @@ html {
   }
 }
 
-/* Preserve the page layout during the clean navigation motion. */
+/* Preserve the page layout during navigation transitions. */
 .page-transition-content {
   flex: 1;
   display: flex;
   flex-direction: column;
   min-width: 0;
+}
+
+/* CareNexa AI bilingual A4 PDF print layout. */
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #102a43 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  body.carenexa-printing-report #root {
+    display: none !important;
+  }
+
+  body.carenexa-printing-report .carenexa-report-overlay {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+  }
+
+  body.carenexa-printing-report .carenexa-report-shell {
+    max-width: 100% !important;
+    max-height: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  body.carenexa-printing-report .carenexa-print-report {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }

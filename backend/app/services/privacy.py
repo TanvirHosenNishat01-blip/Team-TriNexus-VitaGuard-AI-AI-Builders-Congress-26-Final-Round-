@@ -7,17 +7,21 @@ from sqlalchemy.orm import Session
 
 from app.auth import get_password_hash, verify_password
 from app.models.models import (
+    ActionPlan,
+    ActionPlanItem,
     Appointment,
     AuditLog,
     BangladeshScreeningRecord,
     BloodRequest,
     CardioPredictionRecord,
     ClinicalGuideline,
+    FollowUpReminder,
     NoticeReply,
     NoticeReport,
     Notification,
     PredictionRecord,
     PrivacyRequest,
+    ReminderPreference,
     ScreeningConsent,
     ScreeningReview,
 )
@@ -91,6 +95,12 @@ def withdraw_screening_consent(db: Session, user):
     else:
         for row in rows:
             row.withdrawn_at = now
+    # Also pause any scheduled screening-derived follow-up reminders on consent withdrawal.
+    db.query(FollowUpReminder).filter(
+        FollowUpReminder.user_id == user.id,
+        FollowUpReminder.status == "scheduled",
+        FollowUpReminder.source_type.in_(["diabd", "who_chart"]),
+    ).update({FollowUpReminder.status: "cancelled"}, synchronize_session=False)
     db.commit()
     return {"withdrawn": True, "consent_version": CONSENT_VERSION}
 
@@ -98,6 +108,8 @@ def withdraw_screening_consent(db: Session, user):
 def _counts(db: Session, user_id: int) -> dict:
     return {
         "bangladesh_screenings": db.query(BangladeshScreeningRecord).filter(BangladeshScreeningRecord.user_id == user_id).count(),
+        "action_plans": db.query(ActionPlan).filter(ActionPlan.user_id == user_id).count(),
+        "reminders": db.query(FollowUpReminder).filter(FollowUpReminder.user_id == user_id).count(),
         "diabetes_screenings": db.query(PredictionRecord).filter(PredictionRecord.user_id == user_id).count(),
         "heart_screenings": db.query(CardioPredictionRecord).filter(CardioPredictionRecord.user_id == user_id).count(),
         "guidelines": db.query(ClinicalGuideline).filter(ClinicalGuideline.patient_id == user_id).count(),
@@ -144,6 +156,10 @@ def delete_personal_data(db: Session, user, scope: str) -> dict:
     user_id = user.id
     _delete_phase2_rows(db, user_id)
     deleted = _counts(db, user_id)
+    db.query(ActionPlanItem).filter(ActionPlanItem.user_id == user_id).delete(synchronize_session=False)
+    db.query(ActionPlan).filter(ActionPlan.user_id == user_id).delete(synchronize_session=False)
+    db.query(FollowUpReminder).filter(FollowUpReminder.user_id == user_id).delete(synchronize_session=False)
+    db.query(ReminderPreference).filter(ReminderPreference.user_id == user_id).delete(synchronize_session=False)
     db.query(BangladeshScreeningRecord).filter(BangladeshScreeningRecord.user_id == user_id).delete(synchronize_session=False)
     db.query(PredictionRecord).filter(PredictionRecord.user_id == user_id).delete(synchronize_session=False)
     db.query(CardioPredictionRecord).filter(CardioPredictionRecord.user_id == user_id).delete(synchronize_session=False)

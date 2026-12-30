@@ -45,6 +45,7 @@ from app.routes.platform import router as platform_router
 from app.routes.coordination import router as coordination_router
 from app.routes.directory import router as directory_router
 from app.routes.media import router as media_router
+from app.routes.carenexa import router as carenexa_router
 from app.security_config import cors_origins, signing_key
 
 # Refuse to boot with a missing, short, or previously leaked signing secret.
@@ -99,10 +100,11 @@ app.include_router(platform_router, prefix="/api")
 app.include_router(coordination_router, prefix="/api")
 app.include_router(directory_router, prefix="/api")
 app.include_router(media_router, prefix="/api")
+app.include_router(carenexa_router, prefix="/api")
 
 @app.get("/")
 def read_root():
-    return {"message": "VitaGuard AI API is running"}
+    return {"message": "CareNexa AI (VitaGuard Research Baseline) API is running"}
 
 
 @app.get("/api/health")

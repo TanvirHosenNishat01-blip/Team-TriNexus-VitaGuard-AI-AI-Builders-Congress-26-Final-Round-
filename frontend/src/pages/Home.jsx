@@ -12,6 +12,7 @@ import {
   Lock,
   MessageSquare,
   ShieldCheck,
+  Sparkles,
   Stethoscope,
 } from 'lucide-react';
 import API from '../services/api';
@@ -29,16 +30,16 @@ import { formatSpecialtyLabel } from '../constants/specialties';
 
 const COPY = {
   en: {
-    eyebrow: 'TriNexus · VitaGuard AI · Bangladesh',
-    heroTitle: 'Simple, Honest Health Screening for Every Community',
+    eyebrow: 'CareNexa AI · TriNexus Bangladesh · Upgraded from VitaGuard AI',
+    heroTitle: 'Explainable, Automated Bilingual Health Screening & Education',
     heroLead:
-      'Check early diabetes and heart-risk indicators without laboratory blood tests, understand the reasons in plain language, and connect with admin-reviewed doctors by specialty.',
+      'Run non-laboratory diabetes and heart-risk screenings with TreeSHAP explanations, build deterministic health action plans, ask our grounded Bengali Health Assistant, export bilingual PDF reports, and inspect live SHA-256 AI governance.',
     primaryCta: 'Start Bangladesh Screening',
     secondaryCta: 'View All 4 Pathways',
     dashboardCta: 'Open My Dashboard',
-    safetyTitle: 'Screening Support Only — Never a Medical Diagnosis or Prescription',
+    safetyTitle: 'Screening Support & Education Only — Never a Medical Diagnosis or Prescription',
     safetyBody:
-      'VitaGuard AI helps you prepare for a doctor visit. It does not diagnose disease, prescribe medicines, or replace a qualified physician. If you feel unwell or have chest pain, visit a clinic or hospital right away.',
+      'CareNexa AI helps you prepare for a doctor visit. It does not diagnose disease, prescribe medicines, or replace a qualified physician. Prior MBBS doctor feedback on the earlier VitaGuard AI prototype was qualitative UX/clinical review only — not clinical validation or endorsement. If you feel unwell or have chest pain, call 999 or visit a hospital right away.',
     governanceNote:
       'Governance status: NOT SUBMITTED — NOT APPROVED — NO RECRUITMENT AUTHORIZED.',
     stepsTitle: 'How It Works in 3 Simple Steps',
@@ -91,16 +92,16 @@ const COPY = {
     ],
   },
   bn: {
-    eyebrow: 'ট্রাইনেক্সাস · ভিটাগার্ড এআই · বাংলাদেশ',
-    heroTitle: 'সবার জন্য সহজ ও নির্ভরযোগ্য প্রাথমিক স্বাস্থ্য স্ক্রিনিং',
+    eyebrow: 'কেয়ারনেক্সা এআই · ট্রাইনেক্সাস বাংলাদেশ · ভিটাগার্ড এআই থেকে উন্নীত',
+    heroTitle: 'ব্যাখ্যাযোগ্য ও স্বয়ংক্রিয় দ্বিভাষিক স্বাস্থ্য স্ক্রিনিং ও শিক্ষা প্ল্যাটফর্ম',
     heroLead:
-      'ল্যাব রক্ত পরীক্ষা ছাড়াই ডায়াবেটিস ও হৃদরোগের প্রাথমিক ঝুঁকি দেখুন, সহজ বাংলায় কারণ বুঝুন এবং বিশেষজ্ঞতা দেখে অ্যাডমিন-পর্যালোচিত ডাক্তারের পরামর্শ নিন।',
+      'ল্যাব ছাড়াই ডায়াবেটিস ও হৃদঝুঁকি যাচাই করুন, TreeSHAP ব্যাখ্যা দেখুন, শিক্ষামূলক করণীয় তালিকা ও রিমাইন্ডার তৈরি করুন, বাংলা স্বাস্থ্য সহায়ককে প্রশ্ন করুন এবং দ্বিভাষিক PDF রিপোর্ট ও লাইভ SHA-256 AI গভর্নেন্স দেখুন।',
     primaryCta: 'বাংলাদেশ স্ক্রিনিং শুরু করুন',
     secondaryCta: 'সব ৪টি পথ দেখুন',
     dashboardCta: 'আমার ড্যাশবোর্ডে যান',
-    safetyTitle: 'এটি প্রাথমিক স্ক্রিনিং সহায়তা — কোনো রোগ নির্ণয় বা প্রেসক্রিপশন নয়',
+    safetyTitle: 'এটি প্রাথমিক স্ক্রিনিং সহায়তা ও শিক্ষা — কোনো রোগ নির্ণয় বা প্রেসক্রিপশন নয়',
     safetyBody:
-      'ভিটাগার্ড এআই আপনাকে ডাক্তারের সাথে কথা বলার জন্য প্রস্তুত হতে সাহায্য করে। এটি কোনো রোগ নির্ণয় করে না বা ওষুধ লিখে দেয় না। বুকে ব্যথা বা অসুস্থ লাগলে দেরি না করে নিকটস্থ হাসপাতাল বা ডাক্তারের কাছে যান।',
+      'কেয়ারনেক্সা এআই আপনাকে ডাক্তারের সাথে কথা বলার জন্য প্রস্তুত হতে সাহায্য করে। এটি কোনো রোগ নির্ণয় করে না বা ওষুধ লিখে দেয় না। পূর্ববর্তী ভিটাগার্ড এআই সাইটে একজন MBBS চিকিৎসকের মতামত কেবল UX পর্যালোচনা — ক্লিনিক্যাল ভ্যালিডেশন বা অনুমোদন নয়। বুকে ব্যথা বা জরুরি অবস্থায় ৯৯৯-এ কল করুন বা নিকটস্থ হাসপাতালে যান।',
     governanceNote:
       'শাসন অবস্থা: জমা দেওয়া হয়নি — অনুমোদিত নয় — নিয়োগের অনুমতি নেই (NOT SUBMITTED — NOT APPROVED — NO RECRUITMENT AUTHORIZED)।',
     stepsTitle: 'মাত্র ৩টি সহজ ধাপে ব্যবহার করুন',
@@ -366,6 +367,42 @@ function Home() {
                     </div>
                   </div>
                   <ArrowRight className="w-4 h-4 text-[#0F766E] shrink-0" aria-hidden="true" />
+                </Link>
+
+                <Link
+                  to="/assistant"
+                  className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[#DCE7E5] bg-[#F8FBFA] hover:bg-white transition"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Sparkles className="w-5 h-5 text-[#0F766E] shrink-0" aria-hidden="true" />
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-[#102A43] truncate">
+                        {isBn ? 'গ্রাউন্ডেড বাংলা স্বাস্থ্য সহায়ক' : 'Grounded Bengali Health Assistant'}
+                      </p>
+                      <p className="text-xs text-[#475569]">
+                        {isBn ? '৩৯টি যাচাইকৃত নিবন্ধ থেকে উৎসসহ উত্তর' : 'Source-cited answers from 39 verified articles'}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#64748B] shrink-0" aria-hidden="true" />
+                </Link>
+
+                <Link
+                  to="/governance"
+                  className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[#DCE7E5] bg-[#F8FBFA] hover:bg-white transition"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <ShieldCheck className="w-5 h-5 text-[#102A43] shrink-0" aria-hidden="true" />
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-[#102A43] truncate">
+                        {isBn ? 'AI গভর্নেন্স ও লাইভ SHA-256 অডিট' : 'AI Governance & Live SHA-256 Audit'}
+                      </p>
+                      <p className="text-xs text-[#475569]">
+                        {isBn ? 'মডেল সংস্করণ, ত্রুটি ও আর্টিফ্যাক্ট ইন্টেগ্রিটি' : 'Model registry, verified errors & disk integrity'}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#64748B] shrink-0" aria-hidden="true" />
                 </Link>
 
                 <Link

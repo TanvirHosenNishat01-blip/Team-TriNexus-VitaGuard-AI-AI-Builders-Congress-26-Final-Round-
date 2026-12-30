@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Activity, Calendar, Printer, Stethoscope } from 'lucide-react';
+import { Activity, Calendar, FileText, Printer, Stethoscope } from 'lucide-react';
 import AccessibleModal from './ui/AccessibleModal';
 import StatusBadge from './ui/StatusBadge';
 import MedicalButton from './ui/MedicalButton';
 import AlertBanner from './ui/AlertBanner';
+import BilingualReportModal from './BilingualReportModal';
 import API from '../services/api';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -15,6 +16,7 @@ function StoryModal({ isOpen, onClose, record }) {
   const [reviewMsg, setReviewMsg] = useState('');
   const [needsAppointment, setNeedsAppointment] = useState(false);
   const [requesting, setRequesting] = useState(false);
+  const [pdfOpen, setPdfOpen] = useState(false);
 
   if (!isOpen || !record) return null;
 
@@ -38,23 +40,36 @@ function StoryModal({ isOpen, onClose, record }) {
 
   const topFeatures = features
     .sort(([, a], [, b]) => Math.abs(b) - Math.abs(a))
-    .slice(0, 4);
+    .slice(0, 6);
 
   const riskLevel = record.risk_level || record.status || 'Low Risk';
   const prob = record.risk_probability_percentage ?? record.probability ?? 0;
   const formattedDate = record.date || record.created_at || 'N/A';
 
-  const recordKind = String(record.type || '').toLowerCase().includes('cardio')
-    ? 'heart'
-    : 'diabetes';
+  const isHistoricalArchived = Boolean(record.historical_only);
+  const rawRecordId =
+    record.raw_id != null
+      ? Number(record.raw_id)
+      : typeof record.id === 'number'
+      ? record.id
+      : Number(String(record.id || '').replace(/^bd_/, '')) || null;
+
+  const pathway = String(record.pathway || '').toLowerCase();
+  const recordKind =
+    pathway === 'diabd' || pathway === 'who_chart'
+      ? pathway
+      : String(record.type || '').toLowerCase().includes('cardio')
+      ? 'heart'
+      : 'diabetes';
+  const isBangladeshRecord = pathway === 'diabd' || pathway === 'who_chart' || String(record.id || '').startsWith('bd_');
 
   const handleRequestDoctorReview = async () => {
-    if (!record.id) return;
+    if (!rawRecordId || isHistoricalArchived) return;
     setReviewMsg('');
     setNeedsAppointment(false);
     setRequesting(true);
     try {
-      const res = await API.post('/api/reviews', { kind: recordKind, record_id: record.id });
+      const res = await API.post('/api/reviews', { kind: recordKind, record_id: rawRecordId });
       if (res.data?.has_authorized_doctor) {
         setReviewMsg(
           isBn
@@ -78,204 +93,246 @@ function StoryModal({ isOpen, onClose, record }) {
   };
 
   return (
-    <AccessibleModal
-      closeLabel={isBn ? 'বন্ধ করুন' : 'Close dialog'}
-      isOpen={isOpen}
-      onClose={onClose}
-      title={
-        isBn
-          ? 'ক্লিনিক্যাল স্ক্রিনিং রিপোর্ট ও এআই ব্যাখ্যা'
-          : 'Clinical Screening Report & Explainable AI Summary'
-      }
-      subtitle={
-        isBn
-          ? `রেকর্ড #${record.id || '—'} · ${formattedDate}`
-          : `Record #${record.id || '—'} · ${formattedDate}`
-      }
-      size="lg"
-      footer={
-        <div className="flex flex-wrap items-center justify-between w-full gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            {record.id && (
-              <MedicalButton
-                variant="outline"
-                size="sm"
-                loading={requesting}
-                onClick={handleRequestDoctorReview}
-                leftIcon={<Stethoscope className="w-4 h-4" />}
-              >
-                {t('askDoctor')}
-              </MedicalButton>
-            )}
-            {needsAppointment && (
-              <MedicalButton
-                variant="primary"
-                size="sm"
-                onClick={() => {
-                  onClose();
-                  navigate(`/dashboard?section=appointments&kind=${recordKind}`);
-                }}
-                leftIcon={<Calendar className="w-4 h-4" />}
-              >
-                {isBn ? 'ফলো-আপ সময় নিন' : 'Book Follow-Up Slot'}
-              </MedicalButton>
-            )}
-            <MedicalButton
-              variant="ghost"
-              size="sm"
-              onClick={() => window.print()}
-              leftIcon={<Printer className="w-4 h-4" />}
-            >
-              {isBn ? 'প্রিন্ট করুন' : 'Print'}
+    <>
+      <AccessibleModal
+        closeLabel={isBn ? 'বন্ধ করুন' : 'Close dialog'}
+        isOpen={isOpen}
+        onClose={onClose}
+        title={
+          isBn
+            ? 'ক্লিনিক্যাল স্ক্রিনিং রিপোর্ট ও এআই ব্যাখ্যা'
+            : 'Clinical Screening Report & Explainable AI Summary'
+        }
+        subtitle={
+          isBn
+            ? `রেকর্ড #${record.id || '—'} · ${formattedDate}`
+            : `Record #${record.id || '—'} · ${formattedDate}`
+        }
+        size="lg"
+        footer={
+          <div className="flex flex-wrap items-center justify-between w-full gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              {rawRecordId && !isHistoricalArchived && (
+                <MedicalButton
+                  variant="outline"
+                  size="sm"
+                  loading={requesting}
+                  onClick={handleRequestDoctorReview}
+                  leftIcon={<Stethoscope className="w-4 h-4" />}
+                >
+                  {t('askDoctor')}
+                </MedicalButton>
+              )}
+              {needsAppointment && (
+                <MedicalButton
+                  variant="primary"
+                  size="sm"
+                  onClick={() => {
+                    onClose();
+                    navigate(`/dashboard?section=appointments&kind=${recordKind}`);
+                  }}
+                  leftIcon={<Calendar className="w-4 h-4" />}
+                >
+                  {isBn ? 'ফলো-আপ সময় নিন' : 'Book Follow-Up Slot'}
+                </MedicalButton>
+              )}
+              {isBangladeshRecord && rawRecordId && !isHistoricalArchived ? (
+                <MedicalButton
+                  variant="primary"
+                  size="sm"
+                  onClick={() => setPdfOpen(true)}
+                  leftIcon={<FileText className="w-4 h-4" />}
+                >
+                  {isBn ? 'দ্বিভাষিক PDF রিপোর্ট' : 'Bilingual PDF Report'}
+                </MedicalButton>
+              ) : (
+                <MedicalButton
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => window.print()}
+                  leftIcon={<Printer className="w-4 h-4" />}
+                >
+                  {isBn ? 'প্রিন্ট করুন' : 'Print'}
+                </MedicalButton>
+              )}
+            </div>
+            <MedicalButton variant="outline" size="sm" onClick={onClose}>
+              {isBn ? 'বন্ধ করুন' : 'Close'}
             </MedicalButton>
           </div>
-          <MedicalButton variant="primary" size="sm" onClick={onClose}>
-            {isBn ? 'বন্ধ করুন' : 'Close'}
-          </MedicalButton>
-        </div>
-      }
-    >
-      <AlertBanner tone="warning" title={t('screeningTitle')}>
-        <p>{t('screeningBody')}</p>
-      </AlertBanner>
+        }
+      >
+        <AlertBanner tone="warning" title={t('screeningTitle')}>
+          <p>{t('screeningBody')}</p>
+        </AlertBanner>
 
-      <div className="p-4 bg-[#F0FDFA] border border-[#99F6E4] rounded-xl space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-[#0F766E] font-bold text-xs uppercase tracking-wider">
-            <Activity className="w-4 h-4" aria-hidden="true" />
-            <span>{isBn ? 'স্ক্রিনিং সারাংশ' : 'Screening Summary'}</span>
+        {isHistoricalArchived && (
+          <AlertBanner
+            tone="info"
+            title={isBn ? 'ঐতিহাসিক আর্কাইভ রেকর্ড' : 'Historical Archived Record'}
+          >
+            <p>
+              {isBn
+                ? 'এই রেকর্ডটি পুরনো গবেষণা পাথওয়ের (Pima / Cleveland) আর্কাইভ। এটি বর্তমান ব্যক্তিগত ঝুঁকি রিপোর্ট বা চিকিৎসক রিভিউ কিউতে যুক্ত হয় না।'
+                : 'This record is from a retired historical research pathway (Pima / Cleveland). It is kept for provenance only and cannot be submitted for doctor review or exported as a personal health report.'}
+            </p>
+          </AlertBanner>
+        )}
+
+        <div className="p-4 bg-[#F0FDFA] border border-[#99F6E4] rounded-xl space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-[#0F766E] font-bold text-xs uppercase tracking-wider">
+              <Activity className="w-4 h-4" aria-hidden="true" />
+              <span>{isBn ? 'স্ক্রিনিং সারাংশ' : 'Screening Summary'}</span>
+            </div>
+            <StatusBadge status={riskLevel} size="sm" />
           </div>
-          <StatusBadge status={riskLevel} size="sm" />
-        </div>
-        <p className="text-sm text-[#12304A] leading-relaxed font-medium">
-          {isBn ? (
-            <>
-              <span className="font-bold">{formattedDate}</span> তারিখে আপনার{' '}
-              <span className="font-bold">{record.type}</span> স্ক্রিনিং{' '}
-              <span className="font-bold">{riskLevel}</span> ব্যান্ডে মূল্যায়িত হয়েছে (মডেল স্কোর:{' '}
-              <span className="font-bold tabular-nums">{prob}%</span>)।
-            </>
-          ) : (
-            <>
-              On <span className="font-bold">{formattedDate}</span>, your{' '}
-              <span className="font-bold">{record.type}</span> screening was placed in the{' '}
-              <span className="font-bold">{riskLevel}</span> band with a model score of{' '}
-              <span className="font-bold tabular-nums">{prob}%</span>.
-            </>
-          )}
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="p-3.5 bg-[#F6F9FC] rounded-xl border border-[#E2E8F0]">
-          <span className="text-[11px] font-bold text-[#64748B] uppercase">
-            {isBn ? 'মূল্যায়নের ধরন' : 'Assessment Type'}
-          </span>
-          <p className="text-sm font-bold text-[#12304A] mt-0.5">{record.type}</p>
-        </div>
-        <div className="p-3.5 bg-[#F6F9FC] rounded-xl border border-[#E2E8F0]">
-          <span className="text-[11px] font-bold text-[#64748B] uppercase">
-            {isBn ? 'মডেল স্কোর' : 'Model Score'}
-          </span>
-          <p className="text-sm font-bold font-mono text-[#12304A] tabular-nums mt-0.5">
-            {prob}%
-          </p>
-        </div>
-        <div className="p-3.5 bg-[#F6F9FC] rounded-xl border border-[#E2E8F0]">
-          <span className="text-[11px] font-bold text-[#64748B] uppercase">
-            {isBn ? 'ডাক্তারের পরামর্শ স্ট্যাটাস' : 'Doctor Review Status'}
-          </span>
-          <p className="text-sm font-bold text-[#0F766E] mt-0.5">
-            {record.doctorReviewed
-              ? isBn
-                ? 'ডাক্তারের গাইডলাইন যুক্ত'
-                : 'Doctor Guideline Attached'
-              : isBn
-              ? 'পর্যালোচনার জন্য উন্মুক্ত'
-              : 'Available for Review'}
-          </p>
-        </div>
-      </div>
-
-      <div className="space-y-3">
-        <div>
-          <h3 className="text-xs font-bold text-[#64748B] uppercase tracking-wider">
-            {recordKind === 'heart'
-              ? isBn
-                ? 'মডেলের সাধারণ ফিচার গুরুত্ব (লজিস্টিক রিগ্রেশন সহগ)'
-                : 'Global Model Feature Weights (Logistic Regression)'
-              : isBn
-              ? 'মূল প্রভাবক সূচকসমূহ (ট্রি-SHAP / মডেল ফিচার গুরুত্ব)'
-              : 'Key Contributing Indicators (TreeSHAP / Model Weights)'}
-          </h3>
-          <p className="text-[11px] text-[#64748B] mt-0.5">
-            {recordKind === 'heart'
-              ? isBn
-                ? 'বিঃদ্রঃ কার্ডিওভাসকুলার মডেলটি লজিস্টিক রিগ্রেশন ব্যবহার করে; এগুলো সার্বিক মডেলের সাধারণ সহগ, কোনো রোগী-নির্দিষ্ট লোকাল SHAP নয়।'
-                : 'Note: Cardiovascular model utilizes global logistic regression coefficients, not patient-specific local TreeSHAP.'
-              : isBn
-              ? 'বিঃদ্রঃ এই মানগুলো মডেলের স্ক্রিনিং স্কোরে প্রতিটি ফিচারের আপেক্ষিক অবদান নির্দেশ করে।'
-              : 'Note: Values represent relative feature attributions to the screening score.'}
+          <p className="text-sm text-[#12304A] leading-relaxed font-medium">
+            {isBn ? (
+              <>
+                <span className="font-bold">{formattedDate}</span> তারিখে আপনার{' '}
+                <span className="font-bold">{record.type}</span> স্ক্রিনিং{' '}
+                <span className="font-bold">{riskLevel}</span> ব্যান্ডে মূল্যায়িত হয়েছে (মডেল স্কোর:{' '}
+                <span className="font-bold tabular-nums">{prob}%</span>)।
+              </>
+            ) : (
+              <>
+                On <span className="font-bold">{formattedDate}</span>, your{' '}
+                <span className="font-bold">{record.type}</span> screening was placed in the{' '}
+                <span className="font-bold">{riskLevel}</span> band with a model score of{' '}
+                <span className="font-bold tabular-nums">{prob}%</span>.
+              </>
+            )}
           </p>
         </div>
 
-        {topFeatures.length > 0 ? (
-          <div className="space-y-2">
-            {topFeatures.map(([name, val], idx) => {
-              const score = Number(val).toFixed(3);
-              const isElevating = Number(val) >= 0;
-              return (
-                <div
-                  key={idx}
-                  className="p-3 bg-white border border-[#E2E8F0] rounded-xl flex items-center justify-between shadow-clinical-xs gap-3"
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-6 h-6 rounded-full bg-[#12304A] text-white text-xs font-bold flex items-center justify-center shrink-0">
-                      {idx + 1}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-sm font-bold text-[#12304A] truncate">{name}</p>
-                      <span className="text-[11px] text-[#64748B] font-medium">
-                        {isElevating
-                          ? isBn
-                            ? 'ঝুঁকি স্কোর বৃদ্ধি করেছে'
-                            : 'Elevated risk contribution'
-                          : isBn
-                          ? 'ঝুঁকি স্কোর কমিয়েছে'
-                          : 'Protective / reducing contribution'}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="p-3.5 bg-[#F6F9FC] rounded-xl border border-[#E2E8F0]">
+            <span className="text-[11px] font-bold text-[#64748B] uppercase">
+              {isBn ? 'মূল্যায়নের ধরন' : 'Assessment Type'}
+            </span>
+            <p className="text-sm font-bold text-[#12304A] mt-0.5">{record.type}</p>
+          </div>
+          <div className="p-3.5 bg-[#F6F9FC] rounded-xl border border-[#E2E8F0]">
+            <span className="text-[11px] font-bold text-[#64748B] uppercase">
+              {isBn ? 'মডেল স্কোর' : 'Model Score'}
+            </span>
+            <p className="text-sm font-bold font-mono text-[#12304A] tabular-nums mt-0.5">
+              {prob}%
+            </p>
+          </div>
+          <div className="p-3.5 bg-[#F6F9FC] rounded-xl border border-[#E2E8F0]">
+            <span className="text-[11px] font-bold text-[#64748B] uppercase">
+              {isBn ? 'ডাক্তারের পরামর্শ স্ট্যাটাস' : 'Doctor Review Status'}
+            </span>
+            <p className="text-sm font-bold text-[#0F766E] mt-0.5">
+              {record.doctorReviewed
+                ? isBn
+                  ? 'ডাক্তারের গাইডলাইন যুক্ত'
+                  : 'Doctor Guideline Attached'
+                : isHistoricalArchived
+                ? isBn
+                  ? 'আর্কাইভ (রিভিউ বন্ধ)'
+                  : 'Archived (Read-Only)'
+                : isBn
+                ? 'পর্যালোচনার জন্য উন্মুক্ত'
+                : 'Available for Review'}
+            </p>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          <div>
+            <h3 className="text-xs font-bold text-[#64748B] uppercase tracking-wider">
+              {recordKind === 'heart'
+                ? isBn
+                  ? 'মডেলের সাধারণ ফিচার গুরুত্ব (লজিস্টিক রিগ্রেশন সহগ)'
+                  : 'Global Model Feature Weights (Logistic Regression)'
+                : recordKind === 'who_chart'
+                ? isBn
+                  ? 'WHO চার্টের নির্ধারিত সূচক (নিয়মভিত্তিক ছক)'
+                  : 'WHO Published Chart Inputs (Deterministic Lookup)'
+                : isBn
+                ? 'মূল প্রভাবক সূচকসমূহ (লোকাল TreeSHAP অবদান)'
+                : 'Key Contributing Indicators (Local TreeSHAP Attribution)'}
+            </h3>
+            <p className="text-[11px] text-[#64748B] mt-0.5">
+              {recordKind === 'heart'
+                ? isBn
+                  ? 'বিঃদ্রঃ কার্ডিওভাসকুলার মডেলটি লজিস্টিক রিগ্রেশন ব্যবহার করে; এগুলো সার্বিক মডেলের সাধারণ সহগ, কোনো রোগী-নির্দিষ্ট লোকাল SHAP নয়।'
+                  : 'Note: Cardiovascular model utilizes global logistic regression coefficients, not patient-specific local TreeSHAP.'
+                : isBn
+                ? 'বিঃদ্রঃ এই মানগুলো মডেলের স্ক্রিনিং স্কোরে প্রতিটি ফিচারের আপেক্ষিক অবদান নির্দেশ করে (কারণ নয়)।'
+                : 'Note: Values represent relative feature attributions to the screening score (not clinical causality).'}
+            </p>
+          </div>
+
+          {topFeatures.length > 0 ? (
+            <div className="space-y-2">
+              {topFeatures.map(([name, val], idx) => {
+                const score = Number(val).toFixed(3);
+                const isElevating = Number(val) >= 0;
+                return (
+                  <div
+                    key={idx}
+                    className="p-3 bg-white border border-[#E2E8F0] rounded-xl flex items-center justify-between shadow-clinical-xs gap-3"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="w-6 h-6 rounded-full bg-[#12304A] text-white text-xs font-bold flex items-center justify-center shrink-0">
+                        {idx + 1}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold text-[#12304A] truncate">{name}</p>
+                        <span className="text-[11px] text-[#64748B] font-medium">
+                          {isElevating
+                            ? isBn
+                              ? 'ঝুঁকি স্কোর বৃদ্ধি করেছে'
+                              : 'Elevated risk contribution'
+                            : isBn
+                            ? 'ঝুঁকি স্কোর কমিয়েছে'
+                            : 'Protective / reducing contribution'}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <span
+                        className={`text-xs font-bold font-mono tabular-nums px-2.5 py-1 rounded-lg border ${
+                          isElevating
+                            ? 'bg-[#FEE2E2] text-[#B91C1C] border-[#FECACA]'
+                            : 'bg-[#DCFCE7] text-[#15803D] border-[#BBF7D0]'
+                        }`}
+                      >
+                        {isElevating ? `▲ +${score}` : `▼ ${score}`}
                       </span>
                     </div>
                   </div>
-                  <div className="text-right shrink-0">
-                    <span
-                      className={`text-xs font-bold font-mono tabular-nums px-2.5 py-1 rounded-lg border ${
-                        isElevating
-                          ? 'bg-[#FEE2E2] text-[#B91C1C] border-[#FECACA]'
-                          : 'bg-[#DCFCE7] text-[#15803D] border-[#BBF7D0]'
-                      }`}
-                    >
-                      {isElevating ? `▲ +${score}` : `▼ ${score}`}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <p className="text-xs text-[#64748B] bg-[#F6F9FC] p-3.5 rounded-xl border border-[#E2E8F0]">
-            {isBn
-              ? 'এই রেকর্ডের জন্য বিস্তারিত বায়োমার্কার ওজন পাওয়া যায়নি।'
-              : 'Detailed biomarker attribution data is not available for this record.'}
-          </p>
-        )}
-      </div>
-
-      {reviewMsg && (
-        <div className="p-3 rounded-xl bg-[#F0FDFA] border border-[#99F6E4] text-xs font-semibold text-[#0F766E]" role="status">
-          {reviewMsg}
+                );
+              })}
+            </div>
+          ) : (
+            <p className="text-xs text-[#64748B] bg-[#F6F9FC] p-3.5 rounded-xl border border-[#E2E8F0]">
+              {isBn
+                ? 'এই রেকর্ডের জন্য বিস্তারিত বায়োমার্কার ওজন পাওয়া যায়নি।'
+                : 'Detailed biomarker attribution data is not available for this record.'}
+            </p>
+          )}
         </div>
+
+        {reviewMsg && (
+          <div className="p-3 rounded-xl bg-[#F0FDFA] border border-[#99F6E4] text-xs font-semibold text-[#0F766E]" role="status">
+            {reviewMsg}
+          </div>
+        )}
+      </AccessibleModal>
+
+      {isBangladeshRecord && rawRecordId && !isHistoricalArchived && (
+        <BilingualReportModal
+          isOpen={pdfOpen}
+          onClose={() => setPdfOpen(false)}
+          recordId={rawRecordId}
+        />
       )}
-    </AccessibleModal>
+    </>
   );
 }
 

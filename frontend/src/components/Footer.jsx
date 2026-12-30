@@ -20,11 +20,11 @@ function Footer() {
                 <Activity className="w-4 h-4 text-[#2DD4BF]" />
               </div>
               <span className="font-extrabold text-[#12304A] tracking-tight">
-                TriNexus | VitaGuard AI
+                TriNexus | CareNexa AI
               </span>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F0FDFA] border border-[#99F6E4] text-[11px] font-bold text-[#0F766E]">
                 <ShieldCheck className="w-3 h-3" aria-hidden="true" />
-                <span>XAI CDSS</span>
+                <span>Explainable Health AI</span>
               </span>
             </div>
             <p className="text-xs text-[#64748B] leading-relaxed">
@@ -86,6 +86,18 @@ function Footer() {
               {t('navHospitals')}
             </Link>
             <Link
+              to="/assistant"
+              className="hover:text-[#0D9488] transition-colors py-1"
+            >
+              {t('navAssistant')}
+            </Link>
+            <Link
+              to="/governance"
+              className="hover:text-[#0D9488] transition-colors py-1"
+            >
+              {t('navGovernance')}
+            </Link>
+            <Link
               to="/presentation"
               className="hover:text-[#0D9488] transition-colors py-1"
             >
@@ -95,7 +107,7 @@ function Footer() {
         </div>
 
         <div className="pt-4 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748B]">
-          <p>&copy; 2026 TriNexus &middot; VitaGuard AI. All rights reserved.</p>
+          <p>&copy; 2026–2027 TriNexus &middot; CareNexa AI (VitaGuard AI research baseline). All rights reserved.</p>
           <p className="font-mono text-[11px] text-[#64748B]">
             Screening support. Not a diagnosis. Not a certified clinical system.
           </p>

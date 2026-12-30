@@ -2,12 +2,14 @@ import DiaBDAgeEvidence from '../components/DiaBDAgeEvidence';
 import EvidenceDetails from '../components/ui/EvidenceDetails';
 import React, { useEffect, useState } from 'react';
 
-import { Printer, Activity, HeartPulse, AlertTriangle } from 'lucide-react';
+import { Printer, Activity, HeartPulse, AlertTriangle, FileText } from 'lucide-react';
 
 import { Link, useLocation } from 'react-router-dom';
 import API, { getApiError } from '../services/api';
 
 import ShapChart from '../components/ShapChart';
+import ActionPlannerPanel from '../components/ActionPlannerPanel';
+import BilingualReportModal from '../components/BilingualReportModal';
 
 import { useLanguage } from '../context/LanguageContext';
 
@@ -269,6 +271,8 @@ function BangladeshScreen() {
   const [diabetesLoading, setDiabetesLoading] = useState(false);
 
   const [cvdLoading, setCvdLoading] = useState(false);
+
+  const [reportRecordId, setReportRecordId] = useState(null);
 
 
 
@@ -986,26 +990,50 @@ function BangladeshScreen() {
 
 
 
-                <div className="flex justify-end">
-
+                <div className="flex flex-wrap justify-end gap-2">
+                  {diabetesResult.saved && diabetesResult.record_id && (
+                    <MedicalButton
+                      type="button"
+                      variant="primary"
+                      size="sm"
+                      onClick={() => setReportRecordId(diabetesResult.record_id)}
+                      leftIcon={<FileText className="w-3.5 h-3.5" />}
+                    >
+                      {isBn ? 'দ্বিভাষিক PDF রিপোর্ট' : 'Bilingual PDF Report'}
+                    </MedicalButton>
+                  )}
                   <MedicalButton
-
                     type="button"
-
                     variant="outline"
-
                     size="sm"
-
                     onClick={() => window.print()}
-
                     leftIcon={<Printer className="w-3.5 h-3.5" />}
-
                   >
-
                     {isBn ? 'প্রিন্ট রিপোর্ট' : 'Print Summary'}
-
                   </MedicalButton>
+                </div>
 
+                <div className="pt-2">
+                  <ActionPlannerPanel
+                    compact
+                    screeningId={diabetesResult.saved ? diabetesResult.record_id : null}
+                    previewPayload={
+                      diabetesResult.saved
+                        ? null
+                        : {
+                            pathway: 'diabd',
+                            age: Number(diabetes.age),
+                            bmi: Number(diabetes.bmi),
+                            systolic_bp: Number(diabetes.systolic_bp),
+                            diastolic_bp: Number(diabetes.diastolic_bp),
+                            family_diabetes: Number(diabetes.family_diabetes),
+                            flagged: Boolean(diabetesResult.flagged),
+                            screening_score_index:
+                              diabetesResult.screening_score_index ?? diabetesResult.probability_percent,
+                            shap: diabetesResult.shap || [],
+                          }
+                    }
+                  />
                 </div>
 
               </div>
@@ -1428,6 +1456,39 @@ function BangladeshScreen() {
 
                 <p className="text-[11px] text-[#64748B]">{t('bdChartPlain')}</p>
 
+                {cvdResult.saved && cvdResult.record_id && (
+                  <div className="flex justify-end">
+                    <MedicalButton
+                      type="button"
+                      variant="primary"
+                      size="sm"
+                      onClick={() => setReportRecordId(cvdResult.record_id)}
+                      leftIcon={<FileText className="w-3.5 h-3.5" />}
+                    >
+                      {isBn ? 'দ্বিভাষিক PDF রিপোর্ট' : 'Bilingual PDF Report'}
+                    </MedicalButton>
+                  </div>
+                )}
+
+                <div className="pt-2">
+                  <ActionPlannerPanel
+                    compact
+                    screeningId={cvdResult.saved ? cvdResult.record_id : null}
+                    previewPayload={
+                      cvdResult.saved
+                        ? null
+                        : {
+                            pathway: 'who_chart',
+                            age: Number(cvd.age),
+                            bmi: Number(cvd.bmi),
+                            systolic_bp: Number(cvd.systolic_bp),
+                            smoker: Number(cvd.smoker),
+                            risk_band: cvdResult.band,
+                          }
+                    }
+                  />
+                </div>
+
               </div>
 
             )}
@@ -1437,6 +1498,12 @@ function BangladeshScreen() {
         </ClinicalCard>
 
       </div>
+
+      <BilingualReportModal
+        isOpen={Boolean(reportRecordId)}
+        onClose={() => setReportRecordId(null)}
+        recordId={reportRecordId}
+      />
 
     </PageContainer>
 

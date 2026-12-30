@@ -8,6 +8,7 @@ import CoordinationPanel from '../components/CoordinationPanel';
 import NotificationCenter from '../components/NotificationCenter';
 import UserAvatar from '../components/ui/UserAvatar';
 import DocumentPreviewModal from '../components/ui/DocumentPreviewModal';
+import AiGovernanceDashboard from './AiGovernanceDashboard';
 import { formatSpecialtyLabel } from '../constants/specialties';
 import { AVATAR_ACCEPT, uploadUserMedia, validateSelectedFile } from '../utils/mediaUpload';
 
@@ -941,22 +942,7 @@ function AdminDashboard() {
 
         {activeTab === 'coordination' && <CoordinationPanel />}
 
-        {activeTab === 'governance' && (
-          <div className="bg-white rounded-xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-3">
-            <h3 className="text-lg font-bold text-slate-900">{isBn ? 'এআই তদারকি' : 'AI governance'}</h3>
-            <p className="text-sm text-slate-600">
-              Admin review is not regulatory approval and not clinical approval.
-            </p>
-            <p className="text-xs text-slate-500">{aiGovernance?.governance}</p>
-            <p className="text-sm">Embedding retrieval: {aiGovernance?.semantic_embeddings || 'Loading'}</p>
-            <p className="text-sm">
-              Graph edges sourced: {String(aiGovernance?.graph?.every_edge_has_source)}
-            </p>
-            <p className="text-sm">
-              Documents in the educational index: {(aiGovernance?.rag_documents || []).length}
-            </p>
-          </div>
-        )}
+        {activeTab === 'governance' && <AiGovernanceDashboard adminMode />}
       </div>
 
       {/* Warning Dispatch Modal */}

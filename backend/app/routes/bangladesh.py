@@ -9,6 +9,7 @@ from app.models.models import AuditLog, BangladeshScreeningRecord
 from app.services.bd_cvd_chart import lookup_chart
 from app.services.bd_diabetes_service import predict_bd_diabetes, published_limits
 from app.services.privacy import accept_screening_consent
+from app.services.reminders import maybe_auto_schedule_screening_followup
 
 router = APIRouter(tags=["Bangladesh screening"])
 
@@ -120,7 +121,7 @@ def bangladesh_diabetes(
             flagged=1 if result.get("flagged") else 0,
             risk_band=str(result.get("risk_key") or "low"),
             risk_label=_diabd_risk_label(str(result.get("risk_key") or "low")),
-            explanation_json=json.dumps(result.get("shap_values") or []),
+            explanation_json=json.dumps(result.get("shap") or result.get("shap_values") or []),
         )
         db.add(row)
         db.flush()
@@ -135,6 +136,13 @@ def bangladesh_diabetes(
         db.refresh(row)
         saved = True
         record_id = row.id
+        maybe_auto_schedule_screening_followup(
+            db,
+            user.id,
+            pathway="diabd",
+            record_id=row.id,
+            elevated=bool(result.get("flagged")),
+        )
 
     return {
         **result,
@@ -205,6 +213,13 @@ def bangladesh_cvd(
         db.refresh(row)
         saved = True
         record_id = row.id
+        maybe_auto_schedule_screening_followup(
+            db,
+            user.id,
+            pathway="who_chart",
+            record_id=row.id,
+            elevated=band in {"10_to_20", "20_to_30", "over_30"},
+        )
 
     return {
         **chart,

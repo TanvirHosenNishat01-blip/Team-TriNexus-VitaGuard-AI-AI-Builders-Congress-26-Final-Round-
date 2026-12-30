@@ -1,14 +1,18 @@
-# 🩺 TriNexus | VitaGuard AI
+# 🩺 TriNexus | CareNexa AI (Upgraded from VitaGuard AI)
 
-**Explainable Screening-Support & Health-Education Research Workspace (Bengali & English)**  
-**Release Identifier:** `v1.0.0-research-demo` · **Stage:** Local Research Demonstration & Supervised Competition Presentation
+**Explainable and Automated Bilingual Health Screening and Education Platform (Bengali & English)**
 
-VitaGuard AI is a bilingual (Bengali and English) screening-support, health-education, and responsible machine learning research workspace built for transparent risk exploration, explainable AI auditing, and role-bounded patient–doctor–administrator coordination. It keeps **four screening and research pathways scientifically separate**. Every output is **for screening support or research demonstration only**—it is **not a medical diagnosis**, **not a prescription**, and **not a substitute for a qualified healthcare professional**.
+**Release:** `v2.0.0-carenexa-upgrade` (Branch: `carenexa-showcase-upgrade`, built on the frozen `v1.0.0-research-demo` VitaGuard AI baseline) · **Stage:** Local Research Demonstration & Competition Showcasing (Dr. M I Patwari National Fest 2027)
+
+CareNexa AI upgrades the existing TriNexus | VitaGuard AI repository (selected for International AI Builders Congress 2026 / AIBC 26, with written UX and clinical feedback from an MBBS-qualified doctor — **not** clinical validation or institutional endorsement). It adds six bilingual automation and governance tools while keeping **four screening and research pathways strictly separate**: **Smart Health Action Planner**, **Consent-Based Automated Follow-Up and Reminders**, **Bilingual PDF Health Report Generator**, **Unified Health Insight Dashboard**, **Grounded Bengali Health Assistant**, and **AI Governance Dashboard**. Every result is for **screening support or research demonstration only** — it is **not a medical diagnosis**, **not a prescription**, and **not a substitute for a qualified doctor**.
 
 > [!IMPORTANT]
 > **Governance Status: `NOT SUBMITTED — NOT APPROVED — NO RECRUITMENT AUTHORIZED`**
 >
-> This repository is an academic and competition research prototype. It does **not** claim Bangladesh Medical Research Council (BMRC) approval, Directorate General of Health Services (DGHS) approval, clinical validation, diagnostic certification, hospital partnerships, real-world clinical deployment readiness, or authorization to recruit patients or blood donors.
+> This repository is an academic and competition research prototype. It does **not** claim Bangladesh Medical Research Council (BMRC) approval, Directorate General of Health Services (DGHS) approval, independent clinical validation, diagnostic certification, hospital partnerships, real-world clinical deployment readiness, MBBS clinical approval, or authorization to recruit patients or blood donors.
+
+> [!TIP]
+> **CareNexa AI Upgrade Architecture, 14 New API Endpoints & 5-Minute National Fest 2027 Demo Script:** See [`docs/CARENEXA_AI_UPGRADE_GUIDE.md`](docs/CARENEXA_AI_UPGRADE_GUIDE.md).
 
 ---
 **MBBS Doctor Review :** https://drive.google.com/file/d/1JBQHRmgf0NVZ8AgU-xQU2UIBrbQLBDuv/view?usp=sharing <br><br>
@@ -83,8 +87,8 @@ Non-communicable diseases—particularly Type 2 Diabetes and Cardiovascular Dise
 
 | Readiness Dimension | Verified Status | Scope & Boundary |
 |---|---|---|
-| **Local Software Engineering** | **VERIFIED (`PASS`)** | Exercised across 66 automated backend/research tests (10 backend suites + 1 ML research suite), 2 live HTTP smoke checks, 76 public route-language pairs, 18 signed-in role-language views across 9 viewport widths (`320px–1920px`), and production Vite builds (`0` unmatched routes/links). |
-| **Research & Competition Demo** | **READY (`v1.0.0-research-demo`)** | Ready for local loopback demonstration using synthetic profiles and the isolated presentation fixture (`backend/presentation/vitaguard_presentation.db`). |
+| **Local Software Engineering** | **VERIFIED (`PASS`)** | Exercised across **75 automated backend tests across 14 isolated suites** + **5 ML research tests** (**80/80 PASS**), `272/272` EN/BN `i18n.js` key parity, live E2E + mobile (`390×844`) browser QA with `0` horizontal overflow, production Vite build (`0` errors), and `9/9` baseline + `10/10` registry ML artifact SHA-256 verification. |
+| **Research & Competition Demo** | **READY (`v2.0.0-carenexa-upgrade`)** | Ready for local loopback demonstration using synthetic profiles and the isolated presentation fixture (`backend/presentation/vitaguard_presentation.db`). |
 | **Offline Candidate Models** | **RETAINED OFFLINE** | Three nested-CV spline candidates (`diabd_offline.joblib`, `pima_offline.joblib`, `cleveland_offline.joblib`) and harmonized 7-feature research artifacts remain strictly offline; none met promotion criteria. |
 | **Independent Clinical Validation** | **BLOCKED** | No approved external Bangladesh validation cohort with harmonized predictors and adjudicated clinical outcomes is available in the repository. |
 | **Clinical & Diagnostic Use** | **NOT VALIDATED / PROHIBITED** | Software tests do not establish clinical safety. The platform must never be used to diagnose disease, prescribe medication, or replace a clinician. |
@@ -96,7 +100,7 @@ Non-communicable diseases—particularly Type 2 Diabetes and Cardiovascular Dise
 ## 🧰 3. Technology Stack & Complete Feature Inventory
 
 ### Technology Stack
-- **Frontend:** React `18.2`, Vite `5.4`, React Router `6.23`, Tailwind CSS `3.4`, Axios `1.6`, Lucide React icons, route-level `React.lazy` code splitting, custom bilingual `LanguageContext` (`262` matched English and Bengali keys in [`frontend/src/i18n.js`](frontend/src/i18n.js)).
+- **Frontend:** React `18.2`, Vite `5.4`, React Router `6.23`, Tailwind CSS `3.4`, Axios `1.6`, Lucide React icons, route-level `React.lazy` code splitting, custom bilingual `LanguageContext` (`272` matched English and Bengali keys in [`frontend/src/i18n.js`](frontend/src/i18n.js)), and native A4 `@media print` bilingual PDF stylesheet (`Noto Sans Bengali`).
 - **Backend:** Python `3.14`, FastAPI `0.141`, Uvicorn `0.53`, SQLAlchemy `2.0`, Pydantic `2.13`, SQLite (`backend/vitaguard.db` for local runtime; `backend/presentation/vitaguard_presentation.db` for isolated demos) plus `DATABASE_URL` support (PostgreSQL / persistent SQLite) for live deployments.
 - **Security & Auth:** `PyJWT 2.10` (`HS256` with `iss`/`aud` claims), `bcrypt 4.3`, `pyotp 2.9` (RFC 6238 TOTP 2FA for administrators), strict startup signing-key validation ([`backend/app/security_config.py`](backend/app/security_config.py)), fail-closed production CORS allowlist, and HTTP security headers middleware.
 - **Machine Learning & Explainability:** `scikit-learn 1.9.1`, `xgboost 3.4.1`, `shap 0.52.0` (`TreeExplainer`), `scipy 1.18.1`, `numpy 2.5.3`, `pandas 3.0.5`, `joblib 1.6.0`.
@@ -118,7 +122,13 @@ Non-communicable diseases—particularly Type 2 Diabetes and Cardiovascular Dise
 10. **Bangladesh Hospital Directory (`/hospitals`, `/hospitals/:hospitalId`):** Multi-branch private hospital directory with district/specialty filters, race-condition-safe filter updates, and explicit badges where phone/address fields are unverified.
 11. **Labeled Blood Network Simulation (`/blood`):** Synthetic donor directory (`STATIC_DONORS`), simulated blood-request workflow, 48-hour duplicate detection, and private donor preference toggle (never added to public synthetic listings).
 12. **Patient, Doctor & TOTP-Admin Workspaces (`/dashboard`, `/doctors`, `/messages`, `/doctor/dashboard`, `/admin/dashboard`):** Read-only historical archive isolation (`ArchivedPima.jsx`), bilingual doctor specialty directory & appointment filtering (`specialties.js`), doctor BMDC certificate uploads & admin inspection (`DocumentPreviewModal.jsx`), patient NID & DOB certificate uploads (owner + admin only), relationship-scoped profile pictures across all 3 roles (`UserAvatar.jsx`), general appointments without prior screening (`kind="general"`), doctor blocked-time scheduling, bounded patient–doctor messaging, right-to-erasure deletion requests (including uploaded media cleanup), TOTP-gated admin verification, and AI governance registry inspection.
-13. **Competition Briefing & Pitch Portal (`/presentation`, `/architecture`, `/security`, `/data`, `/governance`, `/audit`, `/pitchdeck`, `/app`, `/demo-user`, `/demo-doctor`, `/demo-admin`):** Public read-only briefing slides and architectural summaries.
+13. **Competition Briefing & Pitch Portal (`/presentation`, `/architecture`, `/security`, `/data`, `/audit`, `/pitchdeck`, `/app`, `/demo-user`, `/demo-doctor`, `/demo-admin`):** Public read-only briefing slides and architectural summaries.
+14. **CareNexa AI Smart Health Action Planner (`/dashboard?section=planner` & embedded in `/bangladesh`):** Deterministic bilingual (`carenexa.action.v1`) educational checklists derived from permitted DiaBD/WHO screening inputs, with transparent rule rationales, internal verified article links, and `HTTP 410` refusal for synthetic-only Pima/Cleveland pathways.
+15. **CareNexa AI Consent-Based Automated Follow-Up & Reminders (`/dashboard?section=reminders`):** Explicit opt-in consent (`2026-12-30.reminders.v1`), measurement/appointment/education reminders, browser Web Notification API support, offline RFC 5545 `.ics` calendar export, and instant consent revocation cancelling pending scheduled reminders (zero unauthorized SMS/email).
+16. **CareNexa AI Bilingual PDF Health Report Generator (`BilingualReportModal.jsx`):** Print-to-PDF reports in Bengali (`Noto Sans Bengali`) and English with TreeSHAP charts, model version & SHA-256 provenance, clinical disclaimers, strict exclusion of synthetic-only demos, and RBAC email stripping for doctor views.
+17. **CareNexa AI Unified Health Insight Dashboard (`/dashboard` Overview):** Separate longitudinal SVG charts for DiaBD (`51` cutoff), Systolic BP, BMI, and WHO CVD history alongside action plan progress, reminders, and appointments (`merged_composite_score: false`; archived Pima/Cleveland excluded).
+18. **CareNexa AI Grounded Bengali Health Assistant (`/assistant`):** Retrieval-only bilingual Q&A over all 39 internal knowledge articles + governance notes (`external_ai_called: false`) with Emergency Red-Flag Gate (`999`), Diagnosis/Prescription Refusal Gate, numbered citations, and fail-closed fallback on out-of-scope queries.
+19. **CareNexa AI Governance Dashboard (`/governance` & `/admin/dashboard?tab=governance`):** Live on-disk SHA-256 artifact integrity verification (`9/9` baseline + `10/10` registry), full 7-model registry, verified error counts (`11.59%` DiaBD precision, `290` FP, `27` FN), `HTTP 410` quarantines, dataset provenance (`NOT VERIFIED`), and MBBS non-endorsing review notice.
 
 </details>
 
@@ -516,7 +526,8 @@ TriNexus-VitaGuard-AI/
 
 ## 📚 17. Supporting Engineering, Governance & Research Reports
 
-- **Release Freeze & Handover Deliverables:**
+- **CareNexa AI Upgrade & Release Deliverables:**
+  - [`docs/CARENEXA_AI_UPGRADE_GUIDE.md`](docs/CARENEXA_AI_UPGRADE_GUIDE.md) — CareNexa AI v2.0 architecture, 14 new API endpoints, environment variables, testing commands, and 5-minute National Fest 2027 live demonstration script.
   - [`docs/FINAL_PROJECT_FREEZE_REPORT.md`](docs/FINAL_PROJECT_FREEZE_REPORT.md) — Master cross-agent handover, scientific audit, and release freeze assessment.
   - [`docs/RELEASE_MANIFEST.json`](docs/RELEASE_MANIFEST.json) & [`docs/FINAL_FREEZE_VERIFICATION.json`](docs/FINAL_FREEZE_VERIFICATION.json) — Machine-readable release metadata and test/hash verification records.
   - [`docs/GITHUB_PUBLICATION_SAFETY_CHECKLIST.md`](docs/GITHUB_PUBLICATION_SAFETY_CHECKLIST.md) — Secret, database, dataset-licensing, and repository publication safety audit.

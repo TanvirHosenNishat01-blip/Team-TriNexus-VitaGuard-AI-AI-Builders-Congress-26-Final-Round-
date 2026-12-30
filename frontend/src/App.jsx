@@ -31,6 +31,8 @@ const KnowledgeArticle = React.lazy(() => import('./pages/KnowledgeArticle'));
 const Hospitals = React.lazy(() => import('./pages/Hospitals'));
 const HospitalDetail = React.lazy(() => import('./pages/HospitalDetail'));
 const HealthDevices = React.lazy(() => import('./pages/HealthDevices'));
+const HealthAssistant = React.lazy(() => import('./pages/HealthAssistant'));
+const AiGovernanceDashboard = React.lazy(() => import('./pages/AiGovernanceDashboard'));
 
 const SELF_FOOTER_PATHS = new Set(['/login', '/register']);
 
@@ -88,7 +90,8 @@ function App() {
         <Route path="/architecture" element={<Shell><Competition /></Shell>} />
         <Route path="/security" element={<Shell><Competition /></Shell>} />
         <Route path="/data" element={<Shell><Competition /></Shell>} />
-        <Route path="/governance" element={<Shell><Competition /></Shell>} />
+        <Route path="/governance" element={<Shell><AiGovernanceDashboard /></Shell>} />
+        <Route path="/assistant" element={<Shell><HealthAssistant /></Shell>} />
         <Route path="/audit" element={<Shell><Competition /></Shell>} />
         <Route path="/pitchdeck" element={<Shell><Competition /></Shell>} />
         <Route path="/app" element={<Shell><Competition /></Shell>} />
